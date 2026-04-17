@@ -9,3 +9,4 @@ storage/db/*.sqlite
 storage/db/*.sqlite-shm
 storage/db/*.sqlite-wal
 storage/uploads/*.xlsx
+fi_study/output/*.xlsx
