@@ -1,0 +1,141 @@
+{
+  "monthKey": "2026-03",
+  "entityCode": "TOTAL",
+  "status": "ready",
+  "available": true,
+  "snapshot": {
+    "workbookId": "wb_202603_total",
+    "sourceFileName": "损益报告_202603.xlsx",
+    "snapshotYear": 2026,
+    "snapshotMonth": 3,
+    "parserVersion": "powershell-v0.2"
+  },
+  "fact": {
+    "salesTotal": 5063538.63,
+    "grossProfit": 434878.05,
+    "variableCost": 2671939.6,
+    "fixedCost": 3409770.71,
+    "semiFixedCost": 2487292.74,
+    "discretionaryCost": -17654.26,
+    "contributionMargin": 2391599.03,
+    "contributionMarginRatio": 0.4723,
+    "operatingProfit": -163871.76,
+    "operatingMargin": -0.0324,
+    "variableCostRatio": 0.5277,
+    "fixedCostRatio": 0.6734,
+    "bepSales": 7219230.94,
+    "safetyMargin": -0.4257
+  },
+  "previousMonthFact": {
+    "monthKey": "2026-02",
+    "entityCode": "TOTAL",
+    "salesTotal": 3855056.31,
+    "grossProfit": 7638.39,
+    "variableCost": 2231549.22,
+    "fixedCost": 3095355.45,
+    "semiFixedCost": 2149987.69,
+    "discretionaryCost": -110232.78,
+    "contributionMargin": 1623507.09,
+    "contributionMarginRatio": 0.4211,
+    "operatingProfit": -602139.91,
+    "operatingMargin": -0.1562,
+    "variableCostRatio": 0.5789,
+    "fixedCostRatio": 0.8029,
+    "bepSales": 7349995.35,
+    "safetyMargin": -0.9066
+  },
+  "sameMonthLastYearFact": null,
+  "mom": {
+    "baseMonthKey": "2026-02",
+    "baseFact": {
+      "monthKey": "2026-02",
+      "entityCode": "TOTAL",
+      "salesTotal": 3855056.31,
+      "grossProfit": 7638.39,
+      "variableCost": 2231549.22,
+      "fixedCost": 3095355.45,
+      "semiFixedCost": 2149987.69,
+      "discretionaryCost": -110232.78,
+      "contributionMargin": 1623507.09,
+      "contributionMarginRatio": 0.4211,
+      "operatingProfit": -602139.91,
+      "operatingMargin": -0.1562,
+      "variableCostRatio": 0.5789,
+      "fixedCostRatio": 0.8029,
+      "bepSales": 7349995.35,
+      "safetyMargin": -0.9066
+    },
+    "salesDelta": 1208482.32,
+    "salesDeltaRatio": 0.3135,
+    "operatingProfitDelta": 438268.15,
+    "operatingMarginDelta": 0.1238
+  },
+  "yoy": {
+    "baseMonthKey": null,
+    "baseFact": null,
+    "salesDelta": null,
+    "salesDeltaRatio": null,
+    "operatingProfitDelta": null,
+    "operatingMarginDelta": null
+  },
+  "alerts": [
+    {
+      "priority": "high",
+      "ruleCode": "op_margin_non_positive",
+      "description": "Operating margin fell to zero or below and needs immediate review.",
+      "actualValue": -0.0324,
+      "baselineValue": 0,
+      "deltaValue": -0.0324
+    },
+    {
+      "priority": "watch",
+      "ruleCode": "fixed_cost_ratio_up",
+      "description": "Fixed cost burden increased versus the prior month.",
+      "actualValue": 0.6734,
+      "baselineValue": 0.8029,
+      "deltaValue": -0.1295
+    }
+  ],
+  "similarMonths": [
+    {
+      "monthKey": "2025-12",
+      "entityCode": "TOTAL",
+      "rankOrder": 1,
+      "matchType": "tolerance",
+      "salesGapAbs": 78074.37,
+      "salesGapPct": -0.0154,
+      "salesTotal": 5141613,
+      "operatingProfit": 121060.35,
+      "operatingMargin": 0.0235,
+      "variableCostRatio": 0.5544,
+      "fixedCostRatio": 0.6664
+    },
+    {
+      "monthKey": "2026-01",
+      "entityCode": "TOTAL",
+      "rankOrder": 2,
+      "matchType": "nearest",
+      "salesGapAbs": 937488.33,
+      "salesGapPct": 0.1851,
+      "salesTotal": 6001026.96,
+      "operatingProfit": -212465.44,
+      "operatingMargin": -0.0354,
+      "variableCostRatio": 0.5128,
+      "fixedCostRatio": 0.5606
+    },
+    {
+      "monthKey": "2026-02",
+      "entityCode": "TOTAL",
+      "rankOrder": 3,
+      "matchType": "nearest",
+      "salesGapAbs": 1208482.32,
+      "salesGapPct": -0.2387,
+      "salesTotal": 3855056.31,
+      "operatingProfit": -602139.91,
+      "operatingMargin": -0.1562,
+      "variableCostRatio": 0.5789,
+      "fixedCostRatio": 0.8029
+    }
+  ],
+  "reportSnapshot": null
+}

@@ -1,0 +1,116 @@
+{
+  "monthKey": "2026-03",
+  "entityCode": "TOTAL",
+  "target": {
+    "salesTotal": 5063538.63,
+    "operatingProfit": -163871.76,
+    "operatingMargin": -0.0324,
+    "variableCostRatio": 0.5277,
+    "fixedCostRatio": 0.6734
+  },
+  "matches": [
+    {
+      "monthKey": "2025-12",
+      "entityCode": "TOTAL",
+      "rankOrder": 1,
+      "matchType": "tolerance",
+      "salesGapAbs": 78074.37,
+      "salesGapPct": -0.0154,
+      "salesTotal": 5141613,
+      "operatingProfit": 121060.35,
+      "operatingMargin": 0.0235,
+      "variableCostRatio": 0.5544,
+      "fixedCostRatio": 0.6664
+    },
+    {
+      "monthKey": "2026-01",
+      "entityCode": "TOTAL",
+      "rankOrder": 2,
+      "matchType": "nearest",
+      "salesGapAbs": 937488.33,
+      "salesGapPct": 0.1851,
+      "salesTotal": 6001026.96,
+      "operatingProfit": -212465.44,
+      "operatingMargin": -0.0354,
+      "variableCostRatio": 0.5128,
+      "fixedCostRatio": 0.5606
+    },
+    {
+      "monthKey": "2026-02",
+      "entityCode": "TOTAL",
+      "rankOrder": 3,
+      "matchType": "nearest",
+      "salesGapAbs": 1208482.32,
+      "salesGapPct": -0.2387,
+      "salesTotal": 3855056.31,
+      "operatingProfit": -602139.91,
+      "operatingMargin": -0.1562,
+      "variableCostRatio": 0.5789,
+      "fixedCostRatio": 0.8029
+    }
+  ],
+  "rawComparison": [
+    {
+      "matchMonthKey": "2025-12",
+      "entityCode": "TOTAL",
+      "metrics": [
+        {
+          "metricKey": "raw_material_cost",
+          "sourceLabel": "原材料费",
+          "tagClass": "variable",
+          "targetAmountValue": 1289959.84,
+          "targetRatioValue": 0.2999,
+          "matchAmountValue": 1427856.59,
+          "matchRatioValue": 0.3027,
+          "deltaAmountValue": -137896.75,
+          "deltaRatioValue": -0.0028
+        },
+        {
+          "metricKey": "regular_employee_cost",
+          "sourceLabel": "正式员工",
+          "tagClass": "core_fixed",
+          "targetAmountValue": 418277.81,
+          "targetRatioValue": 0.0972,
+          "matchAmountValue": 404116.96,
+          "matchRatioValue": 0.0857,
+          "deltaAmountValue": 14160.85,
+          "deltaRatioValue": 0.0115
+        }
+      ]
+    },
+    {
+      "matchMonthKey": "2026-01",
+      "entityCode": "TOTAL",
+      "metrics": [
+        {
+          "metricKey": "raw_material_cost",
+          "sourceLabel": "原材料费",
+          "tagClass": "variable",
+          "targetAmountValue": 1289959.84,
+          "targetRatioValue": 0.2999,
+          "matchAmountValue": 1434613.73,
+          "matchRatioValue": 0.3104,
+          "deltaAmountValue": -144653.89,
+          "deltaRatioValue": -0.0105
+        }
+      ]
+    },
+    {
+      "matchMonthKey": "2026-02",
+      "entityCode": "TOTAL",
+      "metrics": [
+        {
+          "metricKey": "raw_material_cost",
+          "sourceLabel": "原材料费",
+          "tagClass": "variable",
+          "targetAmountValue": 1289959.84,
+          "targetRatioValue": 0.2999,
+          "matchAmountValue": 771308.88,
+          "matchRatioValue": 0.234,
+          "deltaAmountValue": 518650.96,
+          "deltaRatioValue": 0.0659
+        }
+      ]
+    }
+  ]
+}

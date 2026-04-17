@@ -1,0 +1,229 @@
+﻿# DATA_CONTRACT
+
+## Purpose
+
+This document defines the stable input contract for monthly P&L workbooks.
+It is the canonical source for file naming, month resolution, sheet priority,
+metric meaning, unit handling, alias handling, and snapshot authority.
+
+## Naming Convention
+
+Observed source files currently follow a snapshot workbook pattern:
+
+- `损益报告_202412.xlsx`
+- `损益报告_202512.xlsx`
+- `损益报告_202603.xlsx`
+
+Recommended normalized naming for future uploads:
+
+- `PL_YYYY_MM.xlsx`
+
+Regardless of filename style, the system resolves a canonical `month_key` in the
+format `YYYY-MM`.
+
+## Snapshot Workbook Rule
+
+One workbook can contain multiple months.
+This means the source model is not `1 file = 1 month`.
+It is `1 file = 1 snapshot workbook containing multiple monthly columns`.
+
+Example:
+
+- `损益报告_202603.xlsx` may contain `2025-12`, `2026-01`, `2026-02`, `2026-03`
+
+## Canonical Month Authority
+
+The same `month_key` can appear in multiple snapshot workbooks.
+When that happens, the canonical monthly fact is determined by the latest
+snapshot workbook.
+
+Authority rule:
+
+1. Higher `snapshot_year` wins.
+2. If `snapshot_year` is equal, higher `snapshot_month` wins.
+3. If the same workbook is re-uploaded, `file_hash` is used for duplicate
+   detection and upsert.
+4. The selected canonical fact remains unique at `month_key + entity_code`.
+
+This rule must be used consistently by parser, database upsert logic, report
+queries, and report cache invalidation.
+
+## Sheet Priority
+
+Preferred parsing order:
+
+1. Total sheet
+2. Alternate total sheet name
+3. Explicit `Total` sheet
+4. Entity sheets
+
+Current parser priority should continue to prefer the total/company-level sheet
+for V1 monthly reporting.
+
+## Month Resolution
+
+Canonical month identifier:
+
+- `month_key = YYYY-MM`
+
+Observed workbook pattern:
+
+- Row 4: month header
+- Row 5: sub-header such as amount / percent
+- Row 6 onward: account rows
+
+Resolution rules:
+
+- Only amount columns are used for fact generation.
+- Percent columns are reference-only and must not be treated as standalone
+  monetary facts.
+- In Q1 snapshot workbooks, a leading `12月` before `1月/2月/3月` is interpreted
+  as the previous year.
+
+Example:
+
+- Snapshot workbook: `202603`
+- Header columns: `12月`, `1月`, `2月`, `3月`
+- Resolved months: `2025-12`, `2026-01`, `2026-02`, `2026-03`
+
+## Placeholder And Future Month Handling
+
+A month column is not calendar-available when any of the following is true:
+
+- `sales_total` is zero
+- all primary amount fields are empty or zero
+- the column is a future placeholder
+
+Unavailable months may still produce validation logs, but they must not become
+calendar-selectable monthly facts.
+
+## Canonical Domain Model
+
+Domain model names are singular PascalCase.
+Database tables are plural snake_case.
+
+Examples:
+
+- Domain model: `MonthlyFact`
+- Database table: `monthly_facts`
+- Domain model: `ValidationResult`
+- Database table: `validation_results`
+
+This naming rule should be used in parser output, repository code, API DTOs,
+and prompts.
+
+## Entity Contract
+
+Supported entity codes for V1:
+
+- `TOTAL`
+- `MNT`
+- `NT`
+- `PN`
+- `ES`
+- `HT`
+
+V1 reporting is anchored on `TOTAL`, but the contract keeps entity expansion
+open.
+
+## Metric Definitions
+
+Core output metrics:
+
+- `sales_total`
+- `gross_profit`
+- `variable_cost`
+- `fixed_cost`
+- `semi_fixed_cost`
+- `discretionary_cost`
+- `contribution_margin`
+- `contribution_margin_ratio`
+- `operating_profit`
+- `operating_margin`
+- `variable_cost_ratio`
+- `fixed_cost_ratio`
+- `bep_sales`
+- `safety_margin`
+
+Important definition lock:
+
+- `fixed_cost` is always `core_fixed + semi_fixed`
+- `semi_fixed_cost` stores only the semi-fixed subtotal
+- `core_fixed` is not stored as a standalone top-level fact column in
+  `monthly_facts`
+- `core_fixed` remains available only through raw metric tags
+
+This rule prevents ambiguity between analysis logic and storage schema.
+
+## Raw Metric Tag Contract
+
+Allowed raw metric tags:
+
+- `variable`
+- `core_fixed`
+- `semi_fixed`
+- `discretionary`
+- `unknown`
+
+Raw metrics preserve account-level classification.
+Aggregated monthly facts store derived totals.
+
+## Unit And Currency Contract
+
+- Base currency: `RMB`
+- Base storage unit: `yuan`
+- Storage must not silently convert source units into thousand / ten-thousand /
+  million units
+- UI formatting can compress numbers for display, but database and APIs use base
+  unit values
+
+## Missing Value Rules
+
+Treat the following as null-like source values:
+
+- empty string
+- `-`
+- `#DIV/0!`
+
+Handling rules:
+
+- amount fields may normalize to `0` only when the workbook structure indicates
+  an explicit zero
+- ratio fields should remain `null` if they are missing or invalid
+- unavailable/future placeholder months remain out of calendar selection
+
+## Alias Rule
+
+Different source labels can map to the same canonical metric.
+The alias dictionary must be versioned and centrally managed.
+
+Examples:
+
+- sales aliases map to `sales_total`
+- operating profit aliases map to `operating_profit`
+- SG&A aliases map to selling/admin-related canonical keys
+
+Alias updates are contract-changing events and must trigger downstream cache
+review.
+
+## Validation Minimums
+
+The parser must validate at least:
+
+- required workbook/sheet presence
+- at least one valid amount month column
+- numeric readability of key sales rows
+- duplicate `month_key + entity_code` detection before canonical selection
+- unavailable placeholder month detection
+
+## Report Cache Impact
+
+Any change to one of the following can invalidate generated report snapshots:
+
+- canonical month authority result
+- alias dictionary version
+- parser version
+- alert rule version
+- report prompt/template version
+
+This invalidation policy must be reflected in `report_snapshots.input_hash`.

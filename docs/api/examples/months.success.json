@@ -1,0 +1,36 @@
+{
+  "months": [
+    {
+      "monthKey": "2026-03",
+      "available": true,
+      "hasAlert": true,
+      "salesTotal": 5063538.63,
+      "operatingProfit": -163871.76,
+      "operatingMargin": -0.0324
+    },
+    {
+      "monthKey": "2026-02",
+      "available": true,
+      "hasAlert": true,
+      "salesTotal": 3855056.31,
+      "operatingProfit": -602139.91,
+      "operatingMargin": -0.1562
+    },
+    {
+      "monthKey": "2026-01",
+      "available": true,
+      "hasAlert": true,
+      "salesTotal": 6001026.96,
+      "operatingProfit": -212465.44,
+      "operatingMargin": -0.0354
+    },
+    {
+      "monthKey": "2025-12",
+      "available": true,
+      "hasAlert": false,
+      "salesTotal": 5141613,
+      "operatingProfit": 121060.35,
+      "operatingMargin": 0.0235
+    }
+  ]
+}

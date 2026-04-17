@@ -1,0 +1,1038 @@
+<!DOCTYPE html><html><head>
+      <title>wj_pla</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:///c:\Users\ssoe9\.vscode\extensions\shd101wyy.markdown-preview-enhanced-0.8.20\crossnote\dependencies\katex\katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="center-20242025-월별-재무-분석-및-개선-보고서-center"><center> <strong>2024–2025 월별 재무 분석 및 개선 보고서</strong> </center> </h1>
+<hr>
+<h3 id="1-데이터-범위-및-분석-개요"><strong>1. 데이터 범위 및 분석 개요</strong> </h3>
+<p>본 보고서는 <strong>2024년 1월부터 2025년 11월까지 (총 23개월)</strong> 의 월별 손익 데이터를 기반으로, 완지아의 매출 규모, 비용 구조, 수익성 및 손익분기점(BEP)을 단계적으로 분석한다.</p>
+<p>분석 대상 기간은 단기적인 월별 변동성을 배제하고, 실제 경영 현장에서 체감되는 <strong>중장기 평균(run-rate) 기준의 재무 구조</strong>를 파악하는 데 목적이 있다. 특히 일시적인 매출 급증·급락이 아닌, 지속 가능한 운영 관점에서의 <strong>기초 수익 창출 능력과 비용 부담 구조</strong>를 정량적으로 점검한다.</p>
+<p>본 보고서에서는 전체 분석의 출발점으로서, 월 평균 매출과 비용 구조를 요약하여 완지아의 <strong>기초 체력(Financial baseline)</strong> 을 정의한다. 이러한 기초 체력 분석을 토대로, 이후 장에서는 공헌이익률(CM%), 손익분기점(BEP),그리고 매출 변동 시 손익 민감도를 순차적으로 도출한다.</p>
+<hr>
+<h4 id="1-1-기본-매출-및-비용-구조-요약"><strong>1-1. 기본 매출 및 비용 구조 요약</strong> </h4>
+<p>아래 표는 분석 기간 동안의 <strong>월 평균 매출 및 비용 구조(run-rate 기준)</strong> 를 요약한 것이다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">항목</th>
+<th style="text-align:right">월 평균 금액 (RMB)</th>
+<th style="text-align:right">비중 (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">월 평균 매출</td>
+<td style="text-align:right">9,154,932</td>
+<td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">월 평균 변동비</td>
+<td style="text-align:right">5,902,442</td>
+<td style="text-align:right">64.5%</td>
+</tr>
+<tr>
+<td style="text-align:left">월 평균 핵심고정비</td>
+<td style="text-align:right">1,619,018</td>
+<td style="text-align:right">17.7%</td>
+</tr>
+<tr>
+<td style="text-align:left">월 평균 준고정비</td>
+<td style="text-align:right">1,065,911</td>
+<td style="text-align:right">11.6%</td>
+</tr>
+<tr>
+<td style="text-align:left">월 평균 고정비 합계</td>
+<td style="text-align:right">2,684,929</td>
+<td style="text-align:right">29.3%</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>월 평균 운영이익</strong></td>
+<td style="text-align:right"><strong>567,561</strong></td>
+<td style="text-align:right"><strong>6.2%</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="1-2-구조적-해석"><strong>1-2. 구조적 해석</strong> </h4>
+<p>완지아의 월 평균 매출은 약 <strong>915.5만 RMB</strong> 수준으로, 외형 매출 자체는 일정 수준의 안정성을 유지하고 있다. 그러나 매출 대비 <strong>변동비 비중이 약 64.5%</strong> 로 매우 높게 나타나, 완지아의 손익 구조는 매출 규모의 증감에 대해 <strong>매우 민감하게 반응하는 구조</strong>임을 확인할 수 있다.</p>
+<p>이는 매출이 증가하더라도, 변동비가 함께 빠르게 증가하는 구조이기 때문에 매출 성장만으로는 이익 개선 폭이 제한될 수 있음을 의미한다. 반대로 매출이 하락할 경우, 변동비 조정이 지연되거나 고정비 부담이 유지될 경우 손익이 급격히 악화될 가능성도 내포하고 있다.</p>
+<p>한편, 핵심고정비와 준고정비를 합산한 월 평균 고정비는 약 <strong>268.5만 RMB</strong>로, 매출 대비 <strong>약 29.3%</strong> 수준을 차지하고 있다.이는 제조업 평균 대비 결코 낮지 않은 고정비 비중으로, 일정 매출 이하 구간에서는 손익 레버리지가 급격히 악화될 수 있는 구조이다.</p>
+<p>이러한 비용 구조를 종합한 결과, 월 평균 운영이익은 약 <strong>56.8만 RMB</strong>로, 매출 대비 <strong>약 6.2%</strong> 의 운영이익률을 기록하고 있다.이는 외형 대비 이익률이 높지 않은 구조로, 현재의 수익성은 매출 규모보다는<br>
+<strong>비용 구조의 효율성과 공헌이익의 안정성에 크게 의존</strong>하고 있음을 시사한다.</p>
+<hr>
+<h3 id="1-3-비용-분류-기준"><strong>1-3. 비용 분류 기준</strong> </h3>
+<p>본 보고서에서 분석을 위해 비용 항목을 <strong>변동비 / 핵심고정비 / 준고정비</strong>로 구분하였다.</p>
+<p>이 구분은 회계상의 명칭이 아니라, 각 비용이 <strong>월별로 얼마나 변동하는지</strong>와 <strong>월 총생산량 변화에 따라 함께 움직이는지</strong>를 기준으로 한 실제 비용의 행동 특성에 근거한다.</p>
+<p>이를 위해 다음 두 가지 지표를 활용하였다.</p>
+<ul>
+<li><strong>변동성(CV)</strong>: 월별 비용 변동 폭을 나타내는 지표로, 수치가 높을수록 생산·운영 상황에 따라 비용이 크게 변동함을 의미한다.</li>
+<li><strong>월 총생산액과의 상관계수(Correlation)</strong>: 생산량 변화에 따라 비용이 함께 움직이는지를 나타내는 지표로, 본 보고서에서는 Pearson 상관계수를 기준으로 분석하였다.</li>
+</ul>
+<p>해석 기준은 다음과 같다.</p>
+<blockquote>
+<ul>
+<li><strong>변동성이 높을수록</strong> → 생산 상황에 따라 비용이 크게 흔들리는 구조</li>
+<li><strong>변동성이 낮을수록</strong> → 매달 비교적 안정적으로 발생하는 구조</li>
+<li><strong>상관계수가 높을수록</strong> → 생산량 증가 시 비용도 함께 증가</li>
+<li><strong>상관계수가 낮거나 음수일수록</strong> → 생산량 변화와 직접적인 연관성이 낮음</li>
+</ul>
+</blockquote>
+<hr>
+<h4 id="1-변동비"><strong>(1) 변동비</strong> </h4>
+<p>변동비는 생산·출하량 변화에 따라 직접적으로 증감하는 비용으로, 통계적으로는 <strong>높은 변동성(CV)</strong> 과 <strong>월 총생산액과의 높은 양(+)의 상관계수</strong>를 보이는 것이 특징이다.</p>
+<p>본 분석 기간(23개월) 기준으로, 변동비 항목들은 대체로 <strong>변동성 20% 이상</strong>, <strong>생산량과의의 상관계수 0.65 이상</strong>의 패턴을 나타낸다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">계정명</th>
+<th style="text-align:right">변동성(%)</th>
+<th style="text-align:right">상관계수</th>
+<th style="text-align:left">해석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">원료비</td>
+<td style="text-align:right">20.8</td>
+<td style="text-align:right">0.84</td>
+<td style="text-align:left">생산량 증가에 거의 비례하여 증가하는 전형적 변동비</td>
+</tr>
+<tr>
+<td style="text-align:left">부자재비</td>
+<td style="text-align:right">24.1</td>
+<td style="text-align:right">0.83</td>
+<td style="text-align:left">원료비와 유사한 생산 연동 구조</td>
+</tr>
+<tr>
+<td style="text-align:left">외주생산 매출원가</td>
+<td style="text-align:right">28.8</td>
+<td style="text-align:right">0.77</td>
+<td style="text-align:left">생산량 및 외주 비중 변화에 민감</td>
+</tr>
+<tr>
+<td style="text-align:left">전력비 (변동분)</td>
+<td style="text-align:right">32.1</td>
+<td style="text-align:right">0.71</td>
+<td style="text-align:left">가동률 증가 시 전력 사용량 동반 증가</td>
+</tr>
+<tr>
+<td style="text-align:left">반제품</td>
+<td style="text-align:right">53.1</td>
+<td style="text-align:right">0.65</td>
+<td style="text-align:left">생산 스케줄 및 재공 관리 영향이 큼</td>
+</tr>
+</tbody>
+</table>
+<p>→ 변동비는 공헌이익률(CM%)을 직접적으로 결정하는 핵심 요인이며, 매출 증감 시 손익이 가장 먼저 반응하는 비용군이다.</p>
+<hr>
+<h4 id="2-핵심고정비"><strong>(2) 핵심고정비</strong> </h4>
+<p>핵심고정비는 매출 및 생산량 변동과 무관하게 사업 운영을 위해 필수적으로 발생하는 비용으로, 통계적으로는 <strong>낮은 변동성</strong> 와 <strong>생산량과의 낮은 또는 비유의미한 상관계수</strong>를 보인다.</p>
+<p>본 분석 결과, 핵심고정비 항목들은 대체로 <strong>변동성 5~15% 이하</strong>의 안정적인 패턴을 유지하고 있다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">계정명</th>
+<th style="text-align:right">변동성(%)</th>
+<th style="text-align:right">상관계수</th>
+<th style="text-align:left">해석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">임차료</td>
+<td style="text-align:right">3.7</td>
+<td style="text-align:right">0.57</td>
+<td style="text-align:left">구조적으로 고정된 비용, 생산량과의 상관은 동행 효과</td>
+</tr>
+<tr>
+<td style="text-align:left">사회보험료</td>
+<td style="text-align:right">3.0</td>
+<td style="text-align:right">0.36</td>
+<td style="text-align:left">정규직 인원 기반의 안정적 고정비</td>
+</tr>
+<tr>
+<td style="text-align:left">감가상각비</td>
+<td style="text-align:right">5.5</td>
+<td style="text-align:right">-0.06</td>
+<td style="text-align:left">설비 자산 기반의 구조적 고정비</td>
+</tr>
+<tr>
+<td style="text-align:left">정규직 인건비 - NT</td>
+<td style="text-align:right">11.2</td>
+<td style="text-align:right">0.48</td>
+<td style="text-align:left">기본 고정 인력 + 운영 요인에 따른 일부 변동</td>
+</tr>
+<tr>
+<td style="text-align:left">급여</td>
+<td style="text-align:right">12.1</td>
+<td style="text-align:right">-0.34</td>
+<td style="text-align:left">인원 고정, 지급 시점에 따른 변동성 존재</td>
+</tr>
+</tbody>
+</table>
+<p>→ 핵심고정비는 손익분기점(BEP)을 결정하는 주요 요소로, 단기적인 매출 변동에 의해 조정되기 어려운 비용 구조를 형성한다.</p>
+<hr>
+<h4 id="3-준고정비"><strong>(3) 준고정비</strong> </h4>
+<p>준고정비는 기본적으로는 고정 성격을 가지나, 운영 효율, 관리 수준, 외주·유지보수 정책 등에 따라 일정 부분 조정이 가능한 비용군이다.</p>
+<p>통계적으로는 <strong>중간 수준의 변동성</strong> 와 <strong>생산량과의 낮거나 중간 수준의 상관계수</strong>를 보이는 것이 특징이다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">계정명</th>
+<th style="text-align:right">변동성(%)</th>
+<th style="text-align:right">상관계수</th>
+<th style="text-align:left">해석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">수선소모비</td>
+<td style="text-align:right">36.0</td>
+<td style="text-align:right">0.45</td>
+<td style="text-align:left">설비 상태 및 유지보수 전략에 따라 변동</td>
+</tr>
+<tr>
+<td style="text-align:left">외주가공비</td>
+<td style="text-align:right">35.3</td>
+<td style="text-align:right">0.27</td>
+<td style="text-align:left">외주 활용 전략에 따라 증감</td>
+</tr>
+<tr>
+<td style="text-align:left">차량운행비</td>
+<td style="text-align:right">19.4</td>
+<td style="text-align:right">-0.40</td>
+<td style="text-align:left">운영·물류 정책 영향이 큼</td>
+</tr>
+<tr>
+<td style="text-align:left">사무용품비</td>
+<td style="text-align:right">23.4</td>
+<td style="text-align:right">0.47</td>
+<td style="text-align:left">관리 수준 및 내부 정책에 따라 변동</td>
+</tr>
+<tr>
+<td style="text-align:left">기타</td>
+<td style="text-align:right">46.6</td>
+<td style="text-align:right">0.26</td>
+<td style="text-align:left">비정형적 비용 포함, 관리 여지 큼</td>
+</tr>
+</tbody>
+</table>
+<p>→ 준고정비는 운영 방식과 관리 수준에 따라 비용 규모를 통제할 수 있어, <strong>단기적으로 손익 개선 효과를 기대할 수 있는 비용</strong> 영역이다.</p>
+<hr>
+<h3 id="2-공헌이익률cm-분석"><strong>2. 공헌이익률(CM%) 분석</strong> </h3>
+<h4 id="2-1-공헌이익-및-공헌이익률의-개념-정의"><strong>2-1. 공헌이익 및 공헌이익률의 개념 정의</strong> </h4>
+<p>공헌이익(Contribution Margin)은 매출에서 변동비를 차감한 금액으로, 고정비를 충당하고 이후 이익을 창출하는 데 기여하는 <strong>실질적인 수익 기여분</strong>을 의미한다.</p>
+<p>본 보고서에서는 공헌이익 및 공헌이익률을 다음과 같이 정의한다.</p>
+<ul>
+<li><strong>공헌이익(CM) = 매출 − 변동비</strong></li>
+<li><strong>공헌이익률(CM%) = 공헌이익 ÷ 매출</strong></li>
+</ul>
+<p>공헌이익률은 단순한 매출총이익률(GP%)과 달리, 매출 변동이 손익에 미치는 영향을 직접적으로 설명할 수 있는 지표로서, 손익분기점(BEP) 분석의 핵심 전제 조건이 된다.</p>
+<hr>
+<h4 id="2-2-월-평균-공헌이익-구조"><strong>2-2. 월 평균 공헌이익 구조</strong> </h4>
+<p>앞서 산출한 월 평균 매출 및 비용 구조를 기준으로, 완지아의 월 평균 공헌이익 및 공헌이익률은 다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">항목</th>
+<th style="text-align:right">월 평균 금액 (RMB)</th>
+<th style="text-align:right">매출 대비 비중</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">월 평균 매출</td>
+<td style="text-align:right">9,154,932</td>
+<td style="text-align:right">100.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">월 평균 변동비</td>
+<td style="text-align:right">5,902,442</td>
+<td style="text-align:right">64.5%</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>월 평균 공헌이익</strong></td>
+<td style="text-align:right"><strong>3,252,490</strong></td>
+<td style="text-align:right"><strong>35.5%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>월 평균 공헌이익은 약 <strong>325.2만 RMB</strong> 수준이며, 공헌이익률(CM%)은 <strong>약 35.5%</strong> 로 나타난다.</p>
+<p>이는 매출이 1 RMB 증가할 경우, 약 <strong>0.355 RMB</strong>만이 고정비 충당 및 이익 창출에 기여하고, 나머지 <strong>0.645 RMB</strong>는 변동비로 즉시 소진되는 구조임을 의미한다.</p>
+<hr>
+<h4 id="2-3-공헌이익률-관점에서의-손익-구조-해석"><strong>2-3. 공헌이익률 관점에서의 손익 구조 해석</strong> </h4>
+<p>일반적인 이론 및 실무 경험상, 공헌이익률은 다음과 같이 해석되는 경우가 많다.</p>
+<ul>
+<li><strong>60% 이상</strong> : 고부가가치 구조, 매출 증가가 안정적으로 이익 증가로 연결</li>
+<li><strong>45~60%</strong> : 비교적 안정적인 구조, 고정비 관리가 병행될 경우 성장 가능</li>
+<li><strong>30~45%</strong> : 손익 민감 구간, 매출·원가 변동에 따른 리스크 관리 필요</li>
+<li><strong>30% 미만</strong> : 구조적 취약 구간, 매출 확대만으로 이익 개선 어려움</li>
+</ul>
+<p>현재 완지아의 공헌이익률 <strong>35.5%</strong> 는 이 중 <strong>손익 민감 구간(30~45%)</strong> 에 해당한다.</p>
+<p>이는 절대적으로 위험한 수준은 아니지만, 다음과 같은 구조적 특성을 동반한다.</p>
+<ul>
+<li>변동비 비중이 높아 매출 증가 시 이익 증가 폭이 제한적</li>
+<li>공헌이익률이 소폭 하락하더라도 손익 구조가 빠르게 악화</li>
+<li>고정비 회수에 필요한 최소 매출 수준(BEP)이 상대적으로 높게 형성</li>
+</ul>
+<p>즉, 단순한 매출 확대만으로는 손익 안정성을 담보하기 어려우며, <strong>공헌이익률의 유지·개선 여부가 손익 구조 안정성의 핵심 변수</strong>로 작용한다.</p>
+<hr>
+<h4 id="2-4-공헌이익과-손익분기점"><strong>2-4. 공헌이익과 손익분기점</strong> </h4>
+<p>공헌이익률 분석 결과, 완지아의 손익 구조는 공헌이익률 자체가 충분히 높지 않은 상태에서 고정비 규모가 일정 수준 존재하고 있어, 손익 구조가 공헌이익의 안정성보다는 매출 규모 변화에 크게 의존하는 구조임을 확인하였다.</p>
+<p>특히 현재의 공헌이익률은 약 <strong>35.5%</strong> 로 일반적으로 안정적인 손익 구조로 평가되는 구간의 하단부에 위치하고 있으며,이로 인해 매출 감소, 원가 상승, 가격 인하와 같은 외부 압력이 발생할 경우 손익분기점(BEP)이 빠르게 상향 이동하고 손익이 단기간에 악화될 가능성이 높은 구조를 보이고 있다.</p>
+<p>따라서 현 시점에서의 핵심 관리 포인트는 공헌이익의 ‘안정성’ 자체보다는 손익분기점 이상 매출을 얼마나 안정적으로 유지·확보할 수 있는지, 즉 매출 규모 관리에 대한 의존도가 높은 구조임을 전제로 한 손익분기점(BEP) 중심의 구조적 분석이라 할 수 있다.</p>
+<p>이에 따라 다음 장에서는 현재의 공헌이익률과 고정비 구조를 전제로, 고정비를 충당하기 위해 요구되는<br>
+<strong>현실적인 손익분기점(BEP)</strong> 을 산출하고, 매출 변동 시 손익 리스크 구간을 보다 구체적으로 분석한다.</p>
+<hr>
+<h3 id="3-손익분기점bep-분석"><strong>3. 손익분기점(BEP) 분석</strong> </h3>
+<h4 id="3-1-손익분기점bep의-개념-및-산출-방식"><strong>3-1. 손익분기점(BEP)의 개념 및 산출 방식</strong> </h4>
+<p>손익분기점(Break-Even Point, BEP)은 매출에서 발생한 공헌이익이 고정비를 정확히 충당하여 이익과 손실이 <strong>"0"</strong> 이 되는 매출 수준을 의미한다.</p>
+<p>본 보고서에서는 손익분기점을 다음과 같이 정의한다.</p>
+<ul>
+<li><strong>손익분기점(매출) = 고정비 ÷ 공헌이익률(CM%)</strong></li>
+</ul>
+<p>해당 BEP는 단기적인 월별 변동을 제거한 <strong>run-rate 기준의 평균 구조</strong>를 전제로 산출되었으며, 실제 경영 판단에 활용 가능한 현실적인 기준선으로 해석한다.</p>
+<hr>
+<h4 id="3-2-run-rate-기준-손익분기점-산출-결과"><strong>3-2. Run-rate 기준 손익분기점 산출 결과</strong> </h4>
+<p>앞선 도출한 월 평균 비용 구조 및 공헌이익률을 기준으로, 완지아의 손익분기점은 다음과 같이 산출된다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">항목</th>
+<th style="text-align:center">금액 (RMB)</th>
+<th style="text-align:center">비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">월 평균 고정비</td>
+<td style="text-align:center">약 268 만 위안</td>
+<td style="text-align:center">핵심/준 고정비</td>
+</tr>
+<tr>
+<td style="text-align:left">공헌이익률(CM%)</td>
+<td style="text-align:center">35.5%</td>
+<td style="text-align:center">Run-rate 기준</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>손익분기점(BEP) 매출</strong></td>
+<td style="text-align:center"><strong>약 756 만 위안</strong></td>
+<td style="text-align:center"><strong>월 기준</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>※ 계산식 : BEP = 2,684,929 ÷ 0.355 ≈ 7,560,000 RMB / 월</strong></p>
+<p>이는 월 매출이 약 <strong>750~760만 RMB</strong> 수준을 하회할 경우, 구조적으로 손실이 발생할 가능성이 높다는 것을 의미한다.</p>
+<hr>
+<h4 id="3-3-현재-매출-수준-대비-bep-위치-분석"><strong>3-3. 현재 매출 수준 대비 BEP 위치 분석</strong> </h4>
+<p>현재 완지아의 월 평균 매출은 약 <strong>915.5만 RMB</strong>로, 산출된 손익분기점 대비 약 <strong>1.2배 수준</strong>에 해당한다.</p>
+<p>이는 평균적으로는 손익분기점을 상회하고 있으나, 다음과 같은 구조적 한계를 동시에 내포하고 있다.</p>
+<ul>
+<li>손익분기점 대비 여유 폭이 크지 않아  매출 하락 시 손익이 빠르게 악화되는 구조</li>
+<li>공헌이익률이 소폭 하락할 경우  BEP 자체가 즉각적으로 상향 이동하는 민감성</li>
+<li>원가 상승, 가격 인하, 물량 감소 등 외부 환경 변화에 대한 완충 구간이 제한적</li>
+</ul>
+<p><strong>즉, 현재의 평균 매출 수준은 ‘안정 구간’이라기보다는 매출 관리 실패 시 손익이 즉각적으로 훼손될 수 있는 경계선 상의 구조로 해석하는 것이 타당하다.</strong></p>
+<hr>
+<h4 id="3-4-매출-변동-시-손익-리스크-구간-해석"><strong>3-4. 매출 변동 시 손익 리스크 구간 해석</strong> </h4>
+<p>현재의 공헌이익률과 고정비 구조를 기준으로 할 때, 월 매출 수준에 따른 손익 리스크 구간은 다음과 같이 구분할 수 있다.</p>
+<ul>
+<li>
+<p><strong>상대적 안정 구간</strong>: 월 매출 <strong>800만 RMB 이상</strong><br>
+→ 고정비 충당 이후 일정 수준의 이익 완충 여력 확보 가능</p>
+</li>
+<li>
+<p><strong>관리 필요 구간</strong>: 월 매출 <strong>650~800만 RMB</strong><br>
+→ 공헌이익률 유지 여부에 따라 손익 변동성 확대 가능<br>
+→ 원가·가격·물량 변화에 대한 상시 모니터링 필요</p>
+</li>
+<li>
+<p><strong>위험 구간</strong>: 월 매출 <strong>650만 RMB 미만</strong><br>
+→ 손익분기점 하회 가능성 높아 구조적 손실 발생 위험이 급격히 확대되는 구간</p>
+</li>
+</ul>
+<p>이러한 구간 구분은 단순 매출 규모가 아니라, <strong>공헌이익률을 전제로 한 구조적 손익 판단 기준</strong>으로 활용되어야 한다.</p>
+<hr>
+<h4 id="3-5-bep-관점에서의-전략적-시사점"><strong>3-5. BEP 관점에서의 전략적 시사점</strong> </h4>
+<p>손익분기점 분석 결과, 완지아의 손익 구조는 공헌이익률이 충분히 높지 않은 상태에서 고정비가 일정 수준 존재하는 구조로, 손익 안정성이 매출 규모에 크게 의존하는 특성을 보이고 있다.</p>
+<p>아래 그래프는 현재 계산된 손익분기점 (약 756만 RMB) 대비 CM% 변화와 고정비 변화가 BEP를 얼마나 이동시키는지 보여준다.</p>
+<p><img src="bep_scenario.png" alt="BEP시나리오"></p>
+<p><strong>그래프 해석</strong></p>
+<ul>
+<li><strong>CM%가 조금만 나빠져도 BEP가 크게 상승</strong></li>
+</ul>
+<blockquote>
+<ul>
+<li>CM% -2%p → BEP +45만 (약 801만)</li>
+<li>CM% -5%p → BEP +124만 (약 880만)</li>
+</ul>
+</blockquote>
+<ul>
+<li><strong>고정비 증감은 BEP를 거의 그대로 밀어 올리거나 내림</strong></li>
+</ul>
+<blockquote>
+<ul>
+<li>고정비 +0.3M → BEP +85만 (약 841만)</li>
+<li>고정비 +0.5M → BEP +141만 (약 897만)</li>
+</ul>
+</blockquote>
+<p><strong>핵심 시사점</strong></p>
+<ul>
+<li><strong>BEP는 “매출”보다 “CM%와 고정비”에 의해 더 빠르게 흔들린다.</strong> → 매출을 키우는 것만으로는 안정성이 확보되지 않는다.</li>
+</ul>
+<p><strong>운영 포인트</strong></p>
+<ol>
+<li>CM% 하락 방지(원가/가격/믹스 관리): -2%p만 떨어져도 BEP가 45만 상승</li>
+<li>고정비 증가 통제: +0.5M이면 BEP가 141만 상승</li>
+<li>결론적으로, 단기 핵심은 <strong>“BEP 이상 매출을 안정적으로 유지”</strong> 할 수 있도록<br>
+<strong>CM% 방어 + 고정비 통제</strong> 를 동시에 걸어야 한다.</li>
+</ol>
+<hr>
+<h3 id="4-월별-매출-분포-vs-손익분기점bep"><strong>4. 월별 매출 분포 vs 손익분기점(BEP)</strong> </h3>
+<h4 id="4-1-분석-목적"><strong>4-1. 분석 목적</strong> </h4>
+<p>본 장에서는 단순한 평균 매출 수치가 아닌, <strong>실제 월별 매출 분포 관점</strong>에서 다음 사항을 검증한다.</p>
+<ul>
+<li>손익분기점(BEP) 대비 월별 매출의 위치</li>
+<li>BEP 하회 또는 인접 구간에 노출되는 빈도</li>
+<li>평균 매출 수치가 구조적 안전성을 충분히 대표하는지 여부</li>
+</ul>
+<p>이를 통해 완지아의 손익 구조가 <strong>안정적인 구조인지, 아니면 상시 관리가 필요한 구조인지</strong>를 월별 데이터 기반으로 명확히 판단하고자 한다.</p>
+<hr>
+<h4 id="4-2-분석-기준-및-매출-구간-정의"><strong>4-2. 분석 기준 및 매출 구간 정의</strong> </h4>
+<p>분석 기간 및 전제 손익분기점은 다음과 같다.</p>
+<ul>
+<li>분석 기간: <strong>2024년 1월 ~ 2025년 11월 (총 23개월)</strong></li>
+<li>Run-rate 기준 손익분기점(BEP): <strong>약 756만 RMB</strong></li>
+</ul>
+<p>공헌이익률 35.5% 및 고정비 구조를 전제로, 월 매출 구간을 다음과 같이 정의하였다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th style="text-align:center">매출 구간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>위험 구간</td>
+<td style="text-align:center">650만 RMB 미만</td>
+</tr>
+<tr>
+<td>관리 필요 구간</td>
+<td style="text-align:center">650만 ~ 800만 RMB</td>
+</tr>
+<tr>
+<td>상대적 안정 구간</td>
+<td style="text-align:center">800만 RMB 이상</td>
+</tr>
+</tbody>
+</table>
+<p>해당 구간은 단순 매출 규모가 아니라, <strong>손익 구조 관점에서의 실질적인 리스크 구간</strong>을 의미한다.</p>
+<hr>
+<h4 id="4-3-월별-매출-분포-분석"><strong>4-3. 월별 매출 분포 분석</strong> </h4>
+<p>월별 매출 분포를 히스토그램으로 분석한 결과, 완지아의 매출은 전반적으로 <strong>손익분기점(BEP, 약 756만 RMB)</strong> 을 상회하는 구간에 분포하고 있는 것으로 확인된다. 특히 <strong>800~1,000 만 RMB 구간</strong>에 상대적으로 많은 월이 집중되어 있어, <strong>평균 매출 수준 자체는 구조적으로 BEP를 초과</strong>하고 있는 구조로 해석할 수 있다.</p>
+<p><img src="bep_hist.png" alt="월별 매출 분포 vs BEP"></p>
+<p>이는 단순 평균값 기준으로 볼 때, 완지아의 매출 구조가 손익분기점을 지속적으로 하회하는 <strong>구조적 적자 모델은 아님</strong>을 의미한다.</p>
+<p>다만, 전체 23개월 중 약 <strong>4개월은 BEP 또는 관리 필요 구간(6.5~8.0백만 RMB)</strong> 에 위치하고 있으며, 이 중 일부 월은 손익분기점에 근접하거나 이를 하회하는 수준까지 매출이 하락한 것으로 나타난다.</p>
+<p>이는 매출 분포의 중심이 상방에 형성되어 있음에도 불구하고, <strong>하방 리스크가 완전히 제거되지 않은 상태</strong>임을 의미한다.</p>
+<p>즉, 완지아의 매출 구조는 - “상시적으로 손익분기점을 위협하는 불안정한 구조”라고 보기는 어렵지만, 동시에 “항상 충분한 안전 구간에 안착해 있는 구조”로 평가하기에도 무리가 있다.</p>
+<p>데이터상으로는 <strong>평균적으로는 BEP를 상회하되, 일정 빈도로 관리 구간까지 하락하는 패턴이 반복되는 구조</strong>로 해석하는 것이 가장 타당하다.</p>
+<hr>
+<h4 id="4-4-시계열-기반-매출수익성-추세-분석"><strong>4-4. 시계열 기반 매출·수익성 추세 분석</strong> </h4>
+<p><strong>시간 흐름(Time Series) 관점</strong>에서 완지아의 매출 및 수익성 구조가 어떻게 변화해 왔는지를 분석하면 다음과 같다. 특히 단기 변동성에 따른 착시를 제거하기 위해, <strong>3개월·6개월 이동평균(MA)</strong> 을 활용하여 실제 경영 관점에서 체감되는 구조적 추세를 중심으로 해석한다.</p>
+<hr>
+<h5 id="1-월별-매출-추세-vs-손익분기점bep"><strong>① 월별 매출 추세 vs 손익분기점(BEP)</strong> </h5>
+<p>아래 그래프는 월별 매출과 함께 3개월·6개월 이동평균선을 손익분기점(BEP, 7.56백만 RMB)과 비교한 결과이다.</p>
+<p><img src="sales_trend_vs_BEP.png" alt="월별 매출 추세 및 BEP 비교"></p>
+<p>분석 결과, 다음과 같은 특징이 관찰된다.</p>
+<ul>
+<li>단월 기준 매출은 BEP를 상·하회하는 변동을 반복하고 있으나, <strong>6개월 이동평균 기준으로는 대부분 BEP를 상회</strong></li>
+<li>다만 <strong>2024년 하반기 ~ 2025년 초</strong> 구간에서는 이동평균선이 BEP에 근접하거나 일시적으로 하회하는 모습이 관찰됨</li>
+<li>이는 일시적 저점이 아닌, <strong>중기적인 매출 둔화 구간이 실제로 존재했음</strong>을 의미함</li>
+</ul>
+<p>즉, 평균 매출 수치만 보면 안정적으로 보일 수 있으나, 시간 흐름 기준으로 보면 <strong>BEP와의 거리 자체가 크지 않은 상태에서 등락을 반복하는 구조</strong>임을 확인할 수 있다.</p>
+<hr>
+<h5 id="2-월별-운영이익-추세-분석"><strong>② 월별 운영이익 추세 분석</strong> </h5>
+<p>다음 그래프는 월별 운영이익과 3개월·6개월 이동평균을 통해 수익성의 지속성을 분석한 결과이다.</p>
+<p><img src="operating_profit_trend.png" alt="월별 운영이익 추세"></p>
+<p>운영이익 시계열에서는 매출보다 더 뚜렷한 구조적 특성이 나타난다.</p>
+<ul>
+<li>단월 기준으로는 흑자·적자가 빈번히 교차하며 <strong>수익성 변동성이 매우 높은 구조</strong></li>
+<li>3개월 이동평균 기준에서도 <strong>0선(손익분기점)을 중심으로 반복적인 상·하 이동 발생</strong></li>
+<li>6개월 이동평균 역시 뚜렷한 우상향 추세보다는 <strong>완만한 횡보 또는 불안정한 회복 패턴</strong>을 보임</li>
+</ul>
+<p>이는 매출이 BEP를 소폭 상회하더라도, 공헌이익률이 낮은 구조에서는 <strong>운영이익이 즉시 안정되지 못하고 크게 흔들릴 수 있음을 시사</strong>한다.</p>
+<hr>
+<h5 id="3-시계열-관점에서의-구조적-해석"><strong>③ 시계열 관점에서의 구조적 해석</strong> </h5>
+<p>시계열 분석 결과를 종합하면, 완지아의 손익 구조는 “적자 구조”라기보다는 <strong>흑자를 유지하고 있으나 여유 폭이 크지 않은(Thin-margin) 구조</strong>로 요약된다.</p>
+<ul>
+<li>
+<p>평균 매출 기준으로는 손익분기점을 상회하고 있으며,  <strong>3~6개월 이동평균 기준에서도 운영이익은 대체로 0선 위에서 유지</strong>된다. → 즉, 중기 관점에서 구조적으로 붕괴된 상태는 아니다.</p>
+</li>
+<li>
+<p>다만 중기 이동평균과 0선 간의 간격이 크지 않고, 운영이익의 절대 수준 역시 높지 않아 <strong>완충 여력이 제한적</strong>이다. → 매출 둔화 또는 공헌이익률 하락이 발생할 경우, 손익이 빠르게 취약해질 수 있는 구조이다.</p>
+</li>
+<li>
+<p>실제로 단월 기준에서는 매출 하락 구간에서 **공헌이익 감소 → 고정비 부담 체감 확대 → 운영이익 급락(일부 월 적자)**이 비교적 짧은 시간차로 연결되는 패턴이 관찰된다. → 이는 운영이익이 “항상 불안정”하다는 의미가 아니라, <strong>하방 충격에 대한 민감도가 큰 구조</strong>임을 의미한다.</p>
+</li>
+</ul>
+<p>종합하면, 완지아의 손익 구조는 <strong>평균적으로는 흑자를 유지하지만, 그 흑자의 두께가 얇아(여유 폭이 좁아)</strong><br>
+매출과 공헌이익률 변동에 따라 손익이 크게 흔들릴 수 있는 구조로 해석하는 것이 가장 타당하다.</p>
+<p>따라서 이후 분석에서는 “총매출이 얼마인가”보다, <strong>매출 구성(특히 NT)의 안정성</strong>과 <strong>공헌이익률(CM%)의 유지 가능성</strong>이 중장기 손익 안정성을 좌우하는 핵심 변수임을 전제로 검토를 진행한다.</p>
+<hr>
+<h3 id="5-고객별-구조적-특성-분석"><strong>5. 고객별 구조적 특성 분석</strong> </h3>
+<p>그동안 매출 관리는 주로 <strong>"고객별 매출이 얼마나 되는가"</strong> 에 초점이 맞춰져 왔으나, 최근 23개월간의 손익 데이터를 기준으로 보면 매출 규모만으로는 손익 구조의 안정성과 지속 가능성을 충분히 설명하기 어렵다.</p>
+<p>동일한 1백만 RMB의 매출이라 하더라도,</p>
+<ul>
+<li>반복적으로 발생하며 고정비를 흡수하는 매출과</li>
+<li>간헐적으로 발생하나 수익성을 끌어올리는 매출,</li>
+<li>또는 전략적 목적을 위해 의도적으로 낮은 마진으로 유지되는 매출은 d'b'd'b<br>
+손익 구조 내에서 수행하는 기능이 본질적으로 다르다.</li>
+</ul>
+<p>이에 <strong>"완지아의 손익 구조는 어떤 고객 매출에 의해 지탱되고 있으며, 향후 어떤 고객을 중심으로 유지·확대·관리·축소해야 하는가."</strong> 라는 질문을 중심으로 매출 구조를 재구성한다.</p>
+<hr>
+<p>분석 대상 기간(2024년 1월 ~ 2025년 11월, 총 23개월) 기준으로 완지아의 매출은 주요 고객 및 사업 유형에 따라 다음과 같은 차이가 있다.</p>
+<p>아래 표는 최근 <strong>23개월 월별 손익 보고서</strong>를 기반으로, 각 매출군의 평균 매출 규모와 공헌이익률을 정량적으로 비교한 결과이다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th style="text-align:right">월 평균 매출 (RMB)</th>
+<th style="text-align:right">월 평균 변동비 (RMB)</th>
+<th style="text-align:right">월 평균 공헌이익 (RMB)</th>
+<th style="text-align:right">공헌이익률 (CM%)</th>
+<th style="text-align:right">유효 월수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LGENT</strong></td>
+<td style="text-align:right">668.4 만</td>
+<td style="text-align:right">386.3 만</td>
+<td style="text-align:right">282.1 만</td>
+<td style="text-align:right">42.2%</td>
+<td style="text-align:right">23</td>
+</tr>
+<tr>
+<td><strong>LGEPN</strong></td>
+<td style="text-align:right">120.8 만</td>
+<td style="text-align:right">109.4 만</td>
+<td style="text-align:right">11.5 만</td>
+<td style="text-align:right">9.5%</td>
+<td style="text-align:right">23</td>
+</tr>
+<tr>
+<td><strong>LGES</strong></td>
+<td style="text-align:right">123.0 만</td>
+<td style="text-align:right">90.2 만</td>
+<td style="text-align:right">32.8 만</td>
+<td style="text-align:right">26.7%</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td><strong>汇通</strong></td>
+<td style="text-align:right">33.1 만</td>
+<td style="text-align:right">25.7 만</td>
+<td style="text-align:right">7.4 만</td>
+<td style="text-align:right">22.4%</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<ul>
+<li>2024.01 ~ 2025.11 월별 데이터 기</li>
+<li>변동비에는 원료비, 부자재비, 반제품비, 외주생산 매출원가, 전력비(변동분)가 포함</li>
+<li>공헌이익률(CM%)은 <strong>기간 총 공헌이익 ÷ 기간 총 매출</strong> 기준으로 계산</li>
+</ul>
+</blockquote>
+<hr>
+<h5 id="1-lgent--고정비를-안정적으로-흡수하는-베이스-매출"><strong>① LGENT – 고정비를 안정적으로 흡수하는 베이스 매출</strong> </h5>
+<p>LGENT 매출은 분석 기간 동안 완지아 전체 매출의 약 <strong>73%</strong> 를 차지하는 핵심 고객 매출로, 월별 반복성과 지속성이 가장 높은 <strong>고정비를 안정적으로 흡수하는 베이스 매출</strong>이다.</p>
+<p>단가 및 마진 수준만 놓고 보면 LGES 등 특수 사양 매출 대비 상대적으로 낮은 수익성을 보이나, 손익 구조 전체 관점에서는 <strong>매출이 유지·확대될수록 구조적으로 유리한 특성</strong>을 가진다.</p>
+<hr>
+<h5 id="2-lgepn--관계-유지-목적의-저수익-매출"><strong>② LGEPN – 관계 유지 목적의 저수익 매출</strong> </h5>
+<p>LGEPN 매출은 기존 거래 관계 유지를 목적으로 이어져 온 매출로, 월 평균 매출 규모는 일정 수준 유지되고 있으나 공헌이익률이 낮아 <strong>운영이익 개선 효과는 제한적</strong>이다.</p>
+<p>매출이 발생하더라도 고정비 흡수나 손익 구조 개선으로 연결되기보다는, 외형을 유지하는 수준에 그치는 구조로 판단된다. 이에 따라 LGEPN 매출은 <strong>단기 매출 확대의 수단이 아닌, 관리 및 단계적 종료를 전제로 한 매출</strong>로 접근하는 것이 합리적이다.</p>
+<hr>
+<h4 id="3-lges--손익-개선-효과가-확인된-수익성-매출"><strong>③ LGES – 손익 개선 효과가 확인된 수익성 매출</strong> </h4>
+<p>LGES 매출은 프로젝트성·특수 사양 중심의 매출임에도 불구하고, 공헌이익률이 상대적으로 높게 유지되고 있다. 실제 데이터상으로도 LGES 매출이 발생한 시점을 전후로 운영손익이 개선되는 경향이 반복적으로 확인되며, 당사 손익 구조에서 <strong>수익성 보완 및 완충 역할을 수행하고 있음</strong>이 확인된다.</p>
+<p>이에 따라 LGES 매출은 가격 조건과 리스크를 선별적으로 검토하는 전제 하에, <strong>전략적으로 확대를 검토해야 할 핵심 고객 매출</strong>로 판단된다.</p>
+<hr>
+<h4 id="4-汇通--전략적-진입-목적의-옵션-매출"><strong>④ 汇通 – 전략적 진입 목적의 옵션 매출</strong> </h4>
+<p>汇通 매출은 현재 기준으로는 매출 규모와 손익 기여도가 아직 제한적인 수준이다.</p>
+<p>다만 자동차 산업 진입이라는 중장기 방향성을 고려할 때, 단기 손익만을 기준으로 확대 또는 축소를 판단하기보다는 <strong>시장 진입, 품질·프로세스 학습, 고객 레퍼런스 확보</strong>를 목적으로 관리해야 할 고객 매출로 보는 것이 타당하다.</p>
+<p>현 단계에서는 손익보다는 전략적 의미를 우선하는 <strong>진입형 옵션 매출</strong>로 분류하여 관리하는 것이 적절하다.</p>
+<hr>
+<p>이와 같이 고객별 매출을 구조적으로 구분할 경우, 완지아의 손익 구조는 <strong>LGENT를 기반으로 유지되며, LGES가 이를 보완하고, 기타 고객 매출은 관리 또는 전략 목적 하에 선택적으로 활용되는 구조</strong>로 요약할 수 있다.</p>
+<p>이러한 구분을 바탕으로, 각 고객 매출이 손익 구조에 구체적으로 어떻게 기여하고 있는지를 보다 상세히 분석한다.</p>
+<hr>
+<h4 id="5-1-nt-매출-저마진고반복-매출의-구조적-가치-분석"><strong>5-1. NT 매출: 저마진·고반복 매출의 구조적 가치 분석</strong> </h4>
+<p>NT 매출은 분석 기간(2024년 1월 ~ 2025년 11월, 23개월) 동안 완지아 전체 매출의 약 **73%**를 차지하는 핵심 고객 매출로, 월별 반복성과 지속성이 가장 높은 <strong>베이스 매출</strong>이다.</p>
+<p>단가 및 마진 수준만 놓고 보면 NT 매출은 ES 또는 특수 부품 대비 상대적으로 낮은 수익성을 보이나, 손익 구조 전체 관점에서는 <strong>유지·확대될수록 구조적으로 유리한 특성</strong>을 가진다.</p>
+<hr>
+<h5 id="1-nt-매출과-손익-구조의-관계"><strong>① NT 매출과 손익 구조의 관계</strong> </h5>
+<p>Run-rate 기준 손익 구조를 요약하면 다음과 같다.</p>
+<ul>
+<li>분석 기간: <strong>2024-01 ~ 2025-11 (총 23개월)</strong></li>
+<li>월 평균 총매출: <strong>9,154,932 RMB</strong></li>
+<li>월 평균 NT 매출: <strong>6,683,869 RMB</strong></li>
+<li>월 평균 NT 매출 비중: <strong>72.99%</strong></li>
+<li>Run-rate 기준 손익분기점(BEP): <strong>7,560,000 RMB</strong></li>
+<li>실무상 안정 구간(가정): <strong>8,000,000 RMB</strong></li>
+</ul>
+<p>즉, 완지아의 월별 손익 안정성은 <strong>NT 매출이 총매출을 BEP 이상으로 끌어올릴 수 있는 절대 수준을 확보하고 있는지 여부</strong>에 구조적으로 의존하고 있다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th style="text-align:right">평균 총매출 (RMB)</th>
+<th style="text-align:right">평균 NT 매출 (RMB)</th>
+<th style="text-align:right">평균 NT 비중 (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BEP 미만</td>
+<td style="text-align:right">6,890,046</td>
+<td style="text-align:right">4,860,517</td>
+<td style="text-align:right">70.96</td>
+</tr>
+<tr>
+<td>BEP 이상</td>
+<td style="text-align:right">9,631,750</td>
+<td style="text-align:right">7,067,733</td>
+<td style="text-align:right">73.42</td>
+</tr>
+</tbody>
+</table>
+<p>BEP 미만 구간과 이상 구간의 차이는 <strong>NT 매출 비중의 변화가 아니라, NT 매출 절대 금액의 상승</strong>에서 발생한다. BEP를 상회하는 구간에서는 NT 매출이 평균적으로 <strong>7.0백만 RMB 이상 확보</strong>되며, 이 시점부터 고정비가 안정적으로 흡수된다.</p>
+<hr>
+<h5 id="2-nt-매출의-총매출-앵커anchor-역할"><strong>② NT 매출의 ‘총매출 앵커(anchor)’ 역할</strong> </h5>
+<p>NT 매출과 총매출 간의 관계를 보면,<br>
+총매출 변동의 대부분이 <strong>NT 매출 변동에 의해 설명</strong>된다<br>
+(산점도 기준 추세선 기울기 약 <strong>0.97</strong>).</p>
+<p>이는 완지아의 매출 구조에서 <strong>NT 매출이 사실상 총매출을 결정하는 주된 축(anchor)</strong> 으로 작동하고 있음을 의미한다.</p>
+<p><img src="plot_nt_vs_total_with_BEP.png" alt="NT 매출 vs 총매출 (BEP 기준)"></p>
+<ul>
+<li>NT 매출이 일정 수준 이상 유지될 경우<br>
+→ 총매출은 대부분 BEP 및 안정 구간을 상회</li>
+<li>NT 매출이 하락할 경우<br>
+→ 총매출은 빠르게 BEP 인근 또는 그 이하로 수렴</li>
+</ul>
+<p>즉, 총매출의 변동성은<br>
+개별 매출 믹스보다 <strong>NT 매출 절대 수준의 변화에 의해 구조적으로 결정</strong>된다.</p>
+<hr>
+<h5 id="3-nt-비중보다-중요한-것은-nt-매출의-절대-규모"><strong>③ NT 비중(%)보다 중요한 것은 NT 매출의 절대 규모</strong> </h5>
+<p>특히 2025년 6월 이후에는,</p>
+<ul>
+<li>NT 매출 비중이 일시적으로 55~60%까지 하락한 월이 다수 발생</li>
+<li>동시에 총매출이 BEP 또는 안정 구간을 하회하는 사례가 증가</li>
+</ul>
+<p>하는 패턴이 관측된다.</p>
+<p>이는 손익 악화의 직접적인 원인이 <strong>‘NT 비중 붕괴’가 아니라 ‘NT 매출 절대 수준의 하락’</strong> 에 있음을 시사한다.</p>
+<p>아래 그래프는 월별 총매출을 NT 매출과 NT 외 매출을 나타낸 그래프이며, 손익분기점(BEP)과 안정 구간을 함께 표시한 것이다.</p>
+<p><img src="plot_nt_contribution_vs_BEP_stacked.png" alt="NT매출이 BEP 상회에 기여하는 구조)"></p>
+<p>보조적으로 확인한 NT 매출 비중 추이에서도, 총매출이 BEP 미만으로 하락한 구간에서조차 NT 비중 자체는 일정 수준을 유지하는 경우가 다수 관측된다.</p>
+<p>아래 그래프는 월별 NT 매출 비중 추이를 보여주며, <strong>음영 처리된 구간은 총매출이 BEP 미만인 월</strong>을 의미한다.</p>
+<p><img src="plot_nt_share_timeseries_shading_BEP.png" alt="월별 NT 매출 비중 추이 (BEP 미만 월 음영)"></p>
+<hr>
+<h5 id="4-구조적-해석-및-시사점"><strong>④ 구조적 해석 및 시사점</strong> </h5>
+<p>이상의 분석을 종합하면, NT 매출의 구조적 의미는 다음과 같이 정리할 수 있다.</p>
+<ul>
+<li>
+<p><strong>NT 매출은 저마진이지만 손익 구조를 성립시키는 기반 매출</strong>이다.<br>
+NT 매출이 일정 절대 수준 이상 유지될 때만<br>
+고정비를 커버할 수 있는 손익 구조가 형성된다.</p>
+</li>
+<li>
+<p>완지아의 손익 리스크 핵심은<br>
+<strong>'매출 비중'이 아니라 '절대 매출 규모의 하락'</strong> 에 있다.<br>
+NT 비중이 일정 수준 유지되더라도,<br>
+NT 매출 절대액이 감소할 경우 손익 구조는 즉각적으로 취약해진다.</p>
+</li>
+<li>
+<p>최근 관측된 NT 비중 하락 구간은<br>
+단순한 매출 믹스 변화라기보다는, <strong>NT 매출 절대 수준의 구조적 약화를 선행적으로 반영하는 신호</strong>로 해석하는 것이 타당하다.</p>
+</li>
+</ul>
+<p>따라서 완지아의 손익 안정성을 회복·유지하기 위해서는,</p>
+<ul>
+<li>NT 매출의 <strong>비중 관리</strong>가 아니라</li>
+<li>NT 매출의 <strong>절대 규모 하방을 방어</strong>하고</li>
+<li>최소 <strong>6.0~6.5백만 RMB 이상</strong>, 가능하다면<br>
+<strong>안정 구간(8.0백만 RMB) 근처를 목표로 하는 운영 전략</strong></li>
+</ul>
+<p>이 우선적으로 요구된다.</p>
+<p>즉, NT 매출은 “수익성이 낮은 매출”이 아니라 이미 회사의 고정비를 흡수하고 손익 구조의 하방을 지지하는 <strong>핵심 인프라 매출로 기능하고 있으며</strong>, 향후 매출·운영 전략 역시 이 전제를 중심으로 설계되어야 한다.</p>
+<hr>
+<h4 id="5-2-lges-매출-손익-안정성-개선에-기여하는-전략적-매출"><strong>5-2. LGES 매출: 손익 안정성 개선에 기여하는 전략적 매출</strong> </h4>
+<p>완지아의 손익 구조를 성립시키는 <strong>베이스 매출</strong>은 확보하였으나 LGENT 매출만으로는 손익 구조가 충분한 안전 여력을 확보하기 어렵고, 운영이익률 역시 구조적으로 제한된 구간에 머무르게 된다.</p>
+<p>이러한 한계를 보완하는 매출로서 <strong>LGES 매출이 손익 구조 내에서 수행하는 전략적 기여 요소로서의 역할</strong>을 하고 있다. LGES 매출은 프로젝트성·특수 사양 중심의 매출로 물량과 발생 시점의 예측 가능성은 낮으나, 매출 발생 시 <strong>운영이익률 개선 효과가 반복적으로 확인되는 수익성 매출</strong>이다.</p>
+<hr>
+<h5 id="1-lges-매출과-운영이익률의-시간차-구조"><strong>① LGES 매출과 운영이익률의 시간차 구조</strong> </h5>
+<p>LGES 매출이 손익에 미치는 영향을 보다 정확히 이해하기 위해서는, 운영이익률과의 관계를 <strong>‘매출이 발생한 달의 효과’와 ‘그 이전에 발생하는 비용 효과’를 함께 고려하여</strong> 보아야 한다.</p>
+<p><img src="plot_es_sales_vs_op_margin.png" alt="ES 매출 vs 운영이익률"></p>
+<blockquote>
+<ul>
+<li>가로축: ES 매출 (백만 RMB)</li>
+<li>세로축: 운영이익률 (%)</li>
+</ul>
+</blockquote>
+<p>먼저 <strong>동월 기준</strong>에서 살펴보면, LGES 매출이 증가할수록 운영이익률이 개선되는 <strong>완만한 양(+)의 추세</strong>가 관찰된다. 이는 LGES 매출이 발생하는 <strong>당월에는 수익성에 긍정적으로 기여</strong>하는 경향이 있음을 의미한다.</p>
+<p>다만 산점도의 분산이 비교적 크게 나타나, LGES 매출 단독으로 운영이익률을 설명하기에는 한계가 있다. 이는 운영이익률이 LGENT 물량, 원가 변동, 고정비 구조 등 복합적인 요인의 영향을 받기 때문이다.</p>
+<p>다음으로 LGES 매출이 발생하기 <strong>이전 투입되는 원가 및 수익성</strong>과의 관계를 살펴보기 위해, 운영이익률에 시차를 부여한 상관 분석을 수행하였다.</p>
+<p><img src="plot_es_lag_and_event_study_side_by_side.png" alt="LGES 매출 vs 운영이익률 시차 상관"></p>
+<p>분석 결과, LGES 매출과 운영이익률 간의 관계는 시점에 따라 뚜렷한 차이를 보인다.</p>
+<p>LGES 매출이 실제로 발생하는 달에는 운영이익률이 함께 개선되는 경향이 나타나며, 이는 LGES 매출이 당월 기준으로는 수익성에 긍정적으로 기여하고 있음을 의미한다.</p>
+<p>반면, LGES 매출이 발생하기 <strong>1~2개월 이전 구간</strong>에서는 <strong>운영이익률이 오히려 낮아지는 경향</strong>이 반복적으로 관찰된다. 이는 해당 매출을 준비하는 과정에서 생산·가공·외주·야간 작업 등으로 인한 비용이 선행 투입되면서 단기적으로 손익이 희생되는 구조를 반영한 결과로 해석할 수 있다.</p>
+<p>즉, LGES 매출은 발생 이전에는 비용 부담이 먼저 나타나고, 매출이 인식되는 시점에서 해당 비용을 회수하며 운영이익률을 개선하는 <strong>시간차 구조를 가진 매출</strong>이라고 볼 수 있다.</p>
+<hr>
+<h5 id="3-lges-매출의-구조적-기여도"><strong>③ LGES 매출의 구조적 기여도</strong> </h5>
+<p>LGES 매출의 역할을 보다 분명하게 보기 위해, 운영이익률이 <strong>어떤 매출에 의해 얼마나 영향을 받는지</strong>를 함께 비교해 보았다.</p>
+<p>구체적으로는, LGENT 매출과 LGES 매출이 동시에 존재하는 상황에서 각 매출이 운영이익률에 어떤 영향을 주는지를 나누어 살펴보는 방식으로 분석을 진행하였다.</p>
+<p>아래 표는 2024년 1월부터 2025년 11월까지의 전체 기간과 최근 경영 상황을 보다 직접적으로 반영하기 위해 2025년 1월부터 11월까지 두 기간 각각에서 LGENT 매출과 LGES 매출이 운영이익률에 미친 상대적인 영향 크기를 비교한 결과이다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th style="text-align:right">전체 기간 영향도</th>
+<th style="text-align:right">2025년 영향도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LGENT 매출</td>
+<td style="text-align:right">1.60</td>
+<td style="text-align:right">1.39</td>
+</tr>
+<tr>
+<td>LGES 매출</td>
+<td style="text-align:right">4.64</td>
+<td style="text-align:right">5.58</td>
+</tr>
+</tbody>
+</table>
+<p>분석 결과, 두 기간 모두에서 공통적으로 <strong>LGES 매출의 계수가 LGENT 매출 계수보다 크게 나타났다.</strong></p>
+<p>이는 동일한 조건 하에서, LGENT 매출이 증가할 때보다 LGES 매출이 증가할 때 운영이익률이 더 크게 개선되는 경향이 존재함을 의미한다.</p>
+<p>다만 이를 LGENT 매출보다 LGES 매출의 중요성이 더 높다고 해석하는 것은 적절하지 않다.<br>
+LGENT 매출은 여전히 전체 매출 규모를 형성하고 고정비를 흡수하는 손익 구조의 기반 역할을 수행하고 있다.</p>
+<p>이번 분석 결과는, <strong>2025년의 경영 환경 하에서는 LGES 매출이 기존의 LGENT 중심 매출 구조 위에서 수익성을 보완하고 끌어올리는 데 있어 상대적으로 큰 역할을 수행했다는 점을 보여주는 것으로 해석하는 것이 타당하다.</strong></p>
+<p><img src="nt_es_coef.png" alt="NT 매출 vs ES 매출 운영이익률 계수 신뢰도 "></p>
+<blockquote>
+<p>위의 그래프는 LGENT 매출과 LGES 매출이 운영이익률에 미치는 영향의 추정 범위(신뢰구간)를 시각적으로 비교한 것이다. 표본 수의 한계로 인해 신뢰구간은 비교적 넓게 나타나지만, 전체 기간과 2025년 구간 모두에서 LGES 매출의 영향도가 LGENT 매출보다 상대적으로 크게 형성되는 방향성은 일관되게 관측된다.</p>
+</blockquote>
+<hr>
+<h4 id="5-3-그-외-고객사-매출의-구조적-특성-및-전략적-시사점"><strong>5-3. 그 외 고객사 매출의 구조적 특성 및 전략적 시사점</strong> </h4>
+<p>앞에서 확인한 바와 같이, 완지아의 2024년~2025년 손익 구조는 LGENT 매출을 기반으로 형성되고, LGES 매출을 통해 수익성이 보완·개선되는 구조를 가지고 있다.</p>
+<p>LGENT 및 LGES와 달리, <strong>LGEPN, 汇通</strong> 매출은 손익 구조를 직접적으로 지탱하거나 안정 구간으로 이동시키는 역할보다는, <strong>관계 유지 또는 중장기 전략 목적에 따라 관리가 필요한 매출</strong>로 분류하였다.</p>
+<hr>
+<h5 id="1-lgepn-매출-관계-유지-목적의-저수익-관리-매출"><strong>① LGEPN 매출: 관계 유지 목적의 저수익 관리 매출</strong> </h5>
+<p>LGEPN 매출은 거래 관계 유지를 목적으로 일정 기간 유지되어 왔으나, 최근 23개월 손익 데이터를 기준으로 분석한 결과 <strong>손익 구조에 대한 기여도가 가장 제한적인 고객 매출</strong>로 확인된다.</p>
+<p>이는 단순히 “수익성이 없다”는 의미가 아니라, <strong>영업이익률 등 비율 지표만으로는 실제 손익 기여도를 정확히 판단하기 어렵다는 점</strong>이 이번 분석을 통해 정량적으로 드러난 사례에 해당한다.</p>
+<table>
+<thead>
+<tr>
+<th>고객</th>
+<th style="text-align:right">월 평균 매출 (RMB)</th>
+<th style="text-align:right">월 평균 공헌이익 (RMB)</th>
+<th style="text-align:right">공헌이익률 (CM%)</th>
+<th style="text-align:right">영업이익률 (OP%)</th>
+<th style="text-align:center">손익 구조 내 역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LGENT</td>
+<td style="text-align:right">668.4 만</td>
+<td style="text-align:right">282.1 만</td>
+<td style="text-align:right">42.2%</td>
+<td style="text-align:right">8~9%</td>
+<td style="text-align:center">고정비 흡수 기반</td>
+</tr>
+<tr>
+<td>LGES</td>
+<td style="text-align:right">123.0 만</td>
+<td style="text-align:right">32.8 만</td>
+<td style="text-align:right">26.7%</td>
+<td style="text-align:right">12~15%</td>
+<td style="text-align:center">수익성 보완</td>
+</tr>
+<tr>
+<td><strong>LGEPN</strong></td>
+<td style="text-align:right"><strong>120.8 만</strong></td>
+<td style="text-align:right"><strong>11.5 만</strong></td>
+<td style="text-align:right"><strong>9.5%</strong></td>
+<td style="text-align:right"><strong>9~10%</strong></td>
+<td style="text-align:center"><strong>제한적 기여</strong></td>
+</tr>
+<tr>
+<td>汇通</td>
+<td style="text-align:right">33.1 만</td>
+<td style="text-align:right">7.4 만</td>
+<td style="text-align:right">22.4%</td>
+<td style="text-align:right">5~7%</td>
+<td style="text-align:center">전략적 옵션</td>
+</tr>
+</tbody>
+</table>
+<p>위 표에서 확인되듯이, <strong>LGEPN 매출은 월 평균 매출 규모가 LGES와 유사한 수준임에도 불구하고</strong>, 월 평균 공헌이익은 LGES의 약 <strong>1/3 수준</strong>에 불과하며, 공헌이익률 또한 네 고객 중 가장 낮게 나타난다.</p>
+<p>특히 LGEPN 매출은 <strong>영업이익률 기준으로는 약 10% 내외</strong>의 수치를 보여, 표면적으로는 일정 수준의 수익성이 존재하는 것처럼 인식될 여지가 있었다.<br>
+그러나 이를 공헌이익 관점에서 재해석하면, 해당 매출이 창출하는 <strong>절대 공헌이익 규모는 매우 제한적</strong>이며, 고정비를 분담하거나 손익 구조를 지지하는 역할을 수행하기에는 충분하지 않다는 점이 명확히 드러난다.</p>
+<p>즉, LGEPN 매출이 손익 구조 판단 과정에서 혼선을 야기했던 이유는 ‘손익에 기여하지 않는 매출’이었기 때문이 아니라, <strong>영업이익률과 같은 비율 지표가 절대적인 손익 기여도를 과대 인식하게 만드는 착시를 유발했기 때문</strong>으로 해석하는 것이 타당하다.</p>
+<p>이 사례는 신규 프로젝트 및 고객 매출을 평가할 때, 비율 지표(영업이익률, 마진율)만으로 판단할 경우 실제 손익 구조에 대해 왜곡된 결론에 도달할 수 있음을 보여주며, <strong>절대 공헌이익 규모와 손익 구조 내 역할을 함께 평가해야 할 필요성</strong>을 명확히 시사한다.</p>
+<p>다음의 그림은 LGEPN 매출을 <strong>포함한 경우와 제거한 경우의 공헌이익 수준을 고정비 구조와 비교한 결과(좌측)</strong> 와, 주요 고객별 <strong>매출 규모·공헌이익률·공헌이익 기여도를 동시에 나타낸 결과(우측)</strong> 를 시각적으로 표현한 것이다.</p>
+<p><img src="PN_remove_and_line_bubble_side_by_side.png" alt="PN 포함 여부에 따른 공헌이익과 고정비 커버 구조 비교"></p>
+<p>좌측 그래프에서 확인되듯이, LGEPN 매출을 포함하더라도 총 공헌이익은 소폭 증가하는 수준에 그치며, 핵심 고정비 및 총 고정비를 커버하는 구조에는 <strong>유의미한 변화가 발생하지 않는다.</strong></p>
+<p>즉, LGEPN 매출은 손익 구조를 구조적으로 개선하지도, 제거 시 손익을 악화시키지도 않는 <strong>중립적 성격의 매출</strong>로 해석할 수 있다.</p>
+<p>우측 그래프는 이러한 특성을 고객별 구조 관점에서 보여준다. LGENT와 LGES가 매출 규모와 공헌이익률, 그리고 절대 공헌이익 측면에서 손익 구조의 핵심을 형성하는 반면, <strong>LGEPN 매출</strong>은 월 평균 매출 규모 대비 공헌이익률과 기여도가 낮아 손익 구조 내에서 주변부에 위치한 매출임이 확인된다.</p>
+<p>종합하면, LGEPN 매출은 손익 구조 관점에서는<strong>존재 여부에 따라 구조적 변화가 발생하지 않는 관리형 매출</strong>에 해당하며, 확대 여부를 논의할 대상이라기보다는 <strong>유지 비용과 기회비용을 관리해야 할 대상</strong>으로 분류하는 것이 타당하다.</p>
+<p>이에 따라 LGEPN 매출은 매출 외형 확대가 획기적으로 개선되지 않는다는 조건하에, 이미 합의된 일정과 조건 하에서 <strong>점진적 정리 및 종료를 전제로 관리</strong>하는 것이 합리적이다.</p>
+<p>실제로 <strong>2027년 4월 1일부터는 고객 요청에 따라 거래가 중단</strong>될 예정이나, 앞선 분석에서 확인되었듯이 <strong>해당 매출의 중단이 손익 구조에 미치는 경영적 영향은 제한적</strong>일 것으로 판단된다.</p>
+<p>따라서 이번 LGEPN 사례는 특정 고객 매출의 종료 자체가 핵심 이슈라기보다는, 향후 신규 프로젝트 및 수주 판단 시 <strong>비율 지표가 아닌 절대 공헌이익과 구조적 기여도를 기준으로 판단해야 한다는 교훈을 제공하는 사례</strong>로 이해하는 것이 적절하다.</p>
+<hr>
+<h5 id="2-汇通-매출-단기-손익보다-전략적-의미를-우선하는-진입-매출"><strong>② 汇通 매출: 단기 손익보다 전략적 의미를 우선하는 진입 매출</strong> </h5>
+<p>汇通 매출은 현재 기준으로 매출 규모와 손익 기여도 모두 제한적인 수준에 머물러 있다.<br>
+최근 23개월 손익 데이터 기준으로 보더라도, 월 평균 매출과 공헌이익은 LGENT·LGES는 물론 LGEPN 대비해서도 낮은 수준을 보인다.</p>
+<p>다만 汇通 매출은 단기적인 손익 기여 여부만으로 유지·확대 여부를 판단하기에는 그 성격이 근본적으로 다른 매출에 해당한다.</p>
+<p>정량 지표상 汇通 매출의 특성은 다음과 같다.</p>
+<ul>
+<li>월 평균 매출: <strong>33.1만 RMB</strong></li>
+<li>월 평균 공헌이익: <strong>7.4만 RMB</strong></li>
+<li>공헌이익률(CM%): <strong>22.4%</strong></li>
+</ul>
+<p>절대적인 손익 기여 규모는 작지만, 공헌이익률 자체는 LGEPN 대비 유의미하게 높으며, 손익 구조를 직접적으로 훼손하는 매출은 아니다.</p>
+<p>汇通 매출은 단기 손익만을 기준으로 관리할 대상이 아니라, <strong>자동차 산업 매출 확대를 전제로 의도적으로 성장시켜야 할 전략적 진입 매출</strong>로 분류된다.</p>
+<p>현재 진행 중인 IATF 16949 인증과 연계하여, 2026년 3월 이후 본격적인 입찰 참여 및 신규 고객 확대를 위한 <strong>레퍼런스·공정 역량·품질 체계 구축의 핵심 축</strong>으로 활용해야 한다.</p>
+<p>이에 따라 汇通 매출에 대한 관리 원칙은 다음과 같다.</p>
+<ul>
+<li>무분별한 단가 인하는 지양하되, <strong>시장 진입 및 물량 확대를 전제로 한 전략적 가격 설정은 허용</strong></li>
+<li><strong>손익 훼손이 발생하지 않는 최소 기준선 확보를 전제로 물량 확대</strong></li>
+<li>기존 프로젝트를 향후 자동차 신규 고객·신규 입찰의 <strong>실증 레퍼런스</strong>로 적극 활용</li>
+</ul>
+<hr>
+<h4 id="5-5-고객-매출-포트폴리오의-구조적-재정의-및-의사결정-기준"><strong>5-5. 고객 매출 포트폴리오의 구조적 재정의 및 의사결정 기준</strong> </h4>
+<p>이와 같이 동일한 매출 금액이라 하더라도, 각 고객 매출은 손익 구조 내에서 수행하는 역할이 본질적으로 다르며, 이에 따라 유지·확대·관리·종료에 대한 판단 기준 역시 달라져야 한다.</p>
+<p>이에 따라 향후 입찰, 특가 수주, 신규 프로젝트에 대한 의사결정은 <strong>“매출이 늘어나는가”가 아니라, “손익 구조에서 어떤 역할을 하는가”</strong> 를 기준으로 이루어져야 한다.</p>
+<p>즉, 완지아의 매출 전략은 단기 외형 확대 중심의 사고에서 벗어나, 손익 안정성 → 수익성 개선 → 중장기 성장 축 확보라는 구조적 관점에서 재편되어야 한다.</p>
+<p>이러한 기준 하에서 고객 포트폴리오를 관리할 때, 완지아의 손익 구조는 보다 안정적이고 예측 가능한 구간으로 점진적으로 이동할 수 있을 것이다.</p>
+<hr>
+<h3 id="6-위기-환경에서의-경영-기준-정립-operating-rules"><strong>6. 위기 환경에서의 경영 기준 정립 (Operating Rules)</strong> </h3>
+<p>최근 <strong>23개월</strong> 손익 데이터 분석 결과, 당사의 수익성은 단순히 매출 규모의 크고 작음이 아니라, <strong>손익분기점(BEP) 대비 얼마나 안정적인 안전 구간에 위치하느냐</strong>에 의해 결정된다는 점이 명확히 확인되었다.</p>
+<p>현재 기준에서 당사의 손익분기점 기준은 <strong>약 756만 RMB/월</strong> 수준이며, 이는 다음 두 요소의 변화에 매우 민감하게 반응하는 구조를 가진다.</p>
+<ul>
+<li><strong>공헌이익률(CM%) 구조적 훼손</strong></li>
+<li><strong>고정비의 누적적 증가</strong></li>
+</ul>
+<p>특히 공헌이익률(CM%)의 경우, 당사의 사업 구조상 <strong>계약 조건에 의해 사전에 결정</strong>되는 요소로, 단기적으로 경영진이 임의 조정하거나 적극적으로 “컨트롤”할 수 있는 항목은 아니다.</p>
+<p>현재 당사에서 관측되는 공헌이익률 변동성의 상당 부분은 가격이나 원가 구조의 급격한 변화라기보다는, <strong>재고 인식 시점과 납품·매출 인식 시점의 불일치에 따른 회계적 변동</strong>으로 보는 것이 타당하다.</p>
+<p>따라서 본 운영 기준에서 말하는 공헌이익률 관리는 단기적인 수치 개선이나 인위적 조정을 의미한다기 보다는,</p>
+<ul>
+<li>
+<p>이미 계약으로 고정된 공헌이익 구조가 <strong>구매 원가 관리 실패, 자재 GAP 확대, 비효율적 재고 운영</strong>으로 인해 불필요하게 훼손되는 것을 방지하는 것</p>
+</li>
+<li>
+<p>원료·부자재·외주 항목 등 <strong>현재 관리 가능한 구매 영역에서 CI를 통해 확보한 이익을 지속적으로 축소</strong>하여 구조적으로 확보된 이익이 누수되지 않도록 관리하는 것</p>
+</li>
+</ul>
+<p>한편, <strong>고정비는 내부 의사결정에 의해 발생하지만 단기간에 조정하기는 매우 어려운 항목</strong>이다. 인력, 감가상각, 관리·간접비 등으로 구성된 고정비는 한번 증가하면 <strong>매출 변동과 무관하게 지속적으로 손익분기점을 끌어올리는 구조적 부담</strong>으로 작용한다.</p>
+<p>특히 공헌이익률이 계약 구조상 사실상 고정된 상황에서는, 고정비의 증가는 단기적으로 회수하거나 상쇄할 수 있는 수단이 거의 없으며, 그 결과 적자 위험을 구조적으로 확대시키는 가장 비가역적인 리스크 요인이 된다.</p>
+<p>따라서 고정비 관리는 ‘단기간에 줄이기 위한 관리’가 아니라, <strong>증가 자체를 최대한 억제하고, 불가피한 증가에 대해서만 사전적으로 판단·통제하는 관리 대상</strong>으로 정의해야 한다.</p>
+<p>따라서 매출 둔화, 원가 상승, 수요 변동이 반복되는 위기 환경 하에서는, “매출 확대” 자체를 목표로 삼기보다 <strong>적자 발생 가능성을 구조적으로 차단하는 운영 기준(Operating Rules)</strong> 을 명확히 설정하는 것이 핵심이다.</p>
+<p>이러한 맥락에서 경영의 초점은 외부 환경에 의해 결정되는 매출 변동 그 자체가 아니라,</p>
+<ul>
+<li><strong>고정비의 누적을 얼마나 엄격히 통제</strong>하고，</li>
+<li>계약상 확보된 공헌이익 구조가 내부 관리 실패로 훼손되지 않도록 <strong>내부에서 통제 가능한 관리 변수에 집중</strong>하는 데 둔다.</li>
+</ul>
+<hr>
+<h4 id="6-1-손익-리스크-조기-인지를-위한-경보-체계"><strong>6-1. 손익 리스크 조기 인지를 위한 경보 체계</strong> </h4>
+<p>위기 환경에서는 손익 악화가 “서서히”가 아니라 <strong>짧은 시간 안에 급격히 발생</strong>한다. 따라서 손익을 사후에 평가하기보다, <strong>적자 가능성을 사전에 인지하고 대응할 수 있는 경보 체계</strong>가 필요하다.</p>
+<p>따라서, 공헌이익률(CM%)과 고정비를 기준값으로 설정한 전제하에, 월별 매출 수준을 <strong>손익 리스크 관점에서 3단계로 구분</strong>하여 관리해야 한다.</p>
+<h5 id="매출-기준-경보-구간-정의-및-운영-대응-원칙"><strong>매출 기준 경보 구간 정의 및 운영 대응 원칙</strong> </h5>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>월 매출 수준</th>
+<th>손익 리스크 해석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RED (위험)</strong></td>
+<td>750만 RMB 미만</td>
+<td>구조적 적자 가능성 높음</td>
+</tr>
+<tr>
+<td><strong>YELLOW (관리 필요)</strong></td>
+<td>750만 ~ 850만 RMB</td>
+<td>소폭 원가·믹스 악화 시 적자 전환 가능</td>
+</tr>
+<tr>
+<td><strong>GREEN (상대적 안정)</strong></td>
+<td>850만 RMB 이상</td>
+<td>손익 완충 여력 존재</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>RED 구간</strong>은 단월 손익이 아니라 <strong>구조적 손실 가능성</strong>이 높아지는 구간으로 간주한다. → 비용·가동·외주·프로젝트 전반에 대한 즉시 재점검</li>
+<li><strong>YELLOW 구간</strong>은 외형상 흑자일 수 있으나, 비용 증가가 발생할 경우 즉시 적자로 전환될 수 있는 <strong>경계 구간</strong>이다. → 신규 비용 집행, 가격 인하, 리스크 프로젝트 제한</li>
+<li><strong>GREEN 구간</strong>은 손익 여유가 존재한다. → 정상 운영, 단 CM% 또는 고정비 변동 시 즉시 재판정</li>
+</ul>
+<p><img src="output/01_sales_vs_baseline_bep.png" alt="01. 월 매출 vs Baseline BEP (RED/YELLOW/GREEN 구간)"></p>
+<hr>
+<h4 id="6-2-cm-대신-구매-원가-gap-기반-손익-리스크-관리-기준"><strong>6-2. CM% 대신 ‘구매 원가 Gap’ 기반 손익 리스크 관리 기준</strong> </h4>
+<p>당사의 공헌이익률(CM%) 단기 변동은 다음과 같은 요인에 의해 발생하는 경우가 대부분이다.</p>
+<ul>
+<li>계약 단가·물량이 이미 확정된 상태에서의 생산 집행</li>
+<li>당월 또는 차월 납품을 위한 <strong>원재료·외주·부자재의 선투입</strong></li>
+<li>생산 시점과 매출 인식 시점 간의 <strong>타이밍 차이</strong></li>
+</ul>
+<p>즉, CM%는 손익분기점(BEP)을 결정하는 핵심 지표이지만, 당사의 사업 구조상 <strong>직접 통제 가능한 관리 변수라기보다는 결과 지표</strong>에 가깝다.</p>
+<p>또한 실제 사업 환경과 다르게 월별 CM% 변동성이 크게 나타나, 이를 단기 관리 지표로 사용하는 것은 오히려 <strong>판단 오류를 유발할 가능성</strong>이 있다.</p>
+<h5 id="관리-변수의-전환-cm--구매-원가-ve"><strong>관리 변수의 전환: CM% → 구매 원가 VE</strong> </h5>
+<p>이에 따라 우리는 공헌이익률 자체를 직접 관리하는 대신, CM% 변동의 실질적 원인이 되는 <strong>‘구매 VE’</strong> 을 핵심 관리 변수로 설정한다.</p>
+<p>구매 원가 VE은 다음과 같이 정의한다.</p>
+<blockquote>
+<p><strong>구매 원가 VE = 실제 구매 원가 – 기준 원가(Baseline / 계약 원가)</strong></p>
+</blockquote>
+<p>여기서 기준 원가는 고객과 합의된 <strong>계약 단가 기준 원가</strong>로 정의한다.</p>
+<p>구매 원가 Gap은 <strong>향후 공헌이익률의 변동과 BEP 상승을 사전에 예측할 수 있는 선행 지표</strong>로 활용가능하고, 의사 결정을 통해 적극적으로 관리 가능하다.</p>
+<p>다음의 그래프는 지난 23개월 간의 각 고객별 - 원료, 자재, 외주생산품 - 에 대한 VE율을 그래프로 정리한 것이다.</p>
+<p><img src="output/ve_lines_3categories_NTPNHTES.png" alt="6-2.VE% 변동 시각화"></p>
+<blockquote>
+<ol>
+<li>원료·외주·자재 모두에서 <strong>고객(라인)별 VE 절감 수준과 변동성이 명확히 구분</strong>된다.</li>
+<li>NT는 전 카테고리에서 <strong>상대적으로 안정적인 절감 추세</strong>를 보이며, 변동 폭이 제한적이다.</li>
+<li>PN은 전반적으로 <strong>절감률 자체가 낮고 큰 추세 변화는 관찰되지 않는다</strong>.</li>
+<li>ES의 절감률 변동은 <strong>시기별 조달 구조 차이에 따른 영향이 반영된 결과로 해석된다</strong>.</li>
+</ol>
+</blockquote>
+<p><strong>운영 기준</strong></p>
+<blockquote>
+<ol>
+<li>VE 절감율은 **3개월 이동평균(단기 추세)**과 **6개월 이동평균(중기 기준선)**으로 관리한다.</li>
+<li>월별 실적이 <strong>3개월 이동평균 대비 악화</strong>될 경우, 해당 월은 <em>단기 이상 징후</em>로 분류한다.</li>
+<li><strong>3개월 이동평균이 6개월 이동평균을 하회</strong>하는 시점부터는 <em>구조적 악화 가능 구간</em>으로 판단한다.</li>
+<li>단기 이상 징후가 <strong>2개월 이상 연속 발생</strong>하거나, 구조적 악화 구간에 진입할 경우 원인 분석을 수행한다.</li>
+<li>원인 분석은 <strong>조달 구조 변화, 단가·물량 조건, 사양/프로젝트 변경 여부</strong> 중심으로 진행한다.</li>
+</ol>
+</blockquote>
+<hr>
+<h4 id="6-3-위기-상황에서도-흑자를-가능하게-했던-공통-메커니즘-bep-하향-이동"><strong>6-3. 위기 상황에서도 흑자를 가능하게 했던 공통 메커니즘: BEP 하향 이동</strong> </h4>
+<p>최근 23개월 중 일부 월에서는, 월 매출이 Baseline 손익분기점(BEP, 약 756만 RMB)보다 낮았음에도 불구하고 영업이익이 플러스를 기록한 사례가 확인된다.</p>
+<p>이들 월은 우연이나 일회성 이벤트가 아니라, <strong>손익 구조 자체가 변화한 결과</strong>로 해석하는 것이 타당하다. 해당 월들의 핵심 공통점은 다음과 같다.</p>
+<h5 id="관측된-현상"><strong>관측된 현상</strong> </h5>
+<ul>
+<li>매출은 Baseline BEP 이하 또는 근접</li>
+<li>외형만 보면 적자 가능성이 높은 구간</li>
+<li>실제 결과는 <strong>영업이익 플러스</strong></li>
+</ul>
+<p>→ “매출이 높아서”가 아니라, <strong>손익 기준선이 달라져 있었음</strong><br>
+<img src="output/05_sales_vs_monthly_bep.png" alt="05. 매출 vs 월별 BEP(=고정비/CM%): 위험 원인(매출 하락 vs BEP 상승) 구분"></p>
+<h5 id="핵심-구조-bep-자체의-하향-이동"><strong>핵심 구조: BEP 자체의 하향 이동</strong> </h5>
+<p>BEP 하향 이동을 만든 요인을 분석하면 다음과 같다. 다음의 그래프에서 확인할 수 있듯 2024년 12월과 2025년 4월 달은 주로 고정비의 절감으로 인한 절감 효과가 더 컸지만, 2025년 11월에는 Margin 개선 효과 (변동비 절감)으로 인한 수익 개선 효과가 더 컸음을 알 수 있다.</p>
+<p><img src="output/resilience_baseline_bep.png" alt="저매출-흑자 월의 BEP 하향 이동 구조 (Baseline BEP 기준)"></p>
+<p><em>위 그래프는 Baseline BEP 대비 저매출 구간에서도 흑자를 기록한 월들의 손익 구조를 나타낸다. 해당 월들은 매출 증가가 아니라, 공헌이익률 개선과 고정비 억제를 통해 실제 BEP가 매출보다 충분히 낮은 수준으로 이동했음을 보여준다.</em></p>
+<p>다음은 고정비가 평균 대비 유의미하게 낮았던 월들을 대상으로 <strong>고정비 절감이 어떤 계정에서 발생했는지</strong>를 분해하여 분석하였다.</p>
+<p><img src="output/06_5_fixed_below_avg_top5_plus_others.png" alt="고정비 평균 대비 -200,000 RMB 이상 낮은 월: 계정별 절감분 구성"></p>
+<p>위 그래프는 고정비가 평균 대비 <strong>-200,000 RMB 이상 낮았던 월</strong>을 대상으로, 각 월별 고정비 절감분을 <strong>계정별로 누적 분해</strong>한 결과를 보여준다.</p>
+<p>분석 결과는 다음과 같은 공통점을 나타낸다.</p>
+<ul>
+<li>고정비 절감은 특정 단일 계정의 일회성 감소가 아니라, <strong>인건비, 외주가공비, 수선소모비, 관리성 비용 등 여러 계정이 동시에 완화된 결과</strong>로 나타났다.</li>
+<li>특히 시간제 인건비, 외주가공비, 수선·소모성 비용 등 <strong>준고정비 성격의 항목</strong>에서 절감 기여도가 상대적으로 컸다.</li>
+<li>이는 고정비 절감이 단순한 비용 삭감이 아니라, <strong>가동률·외주 집행·유지보수·관리성 지출 전반에 대한 운영 강도 조정의 결과</strong>임을 시사한다.</li>
+</ul>
+<p>반대로, 고정비가 평균 대비 <strong>+200,000 RMB 이상 초과</strong>했던 월들을 대상으로 고정비 상승이 <strong>어떤 계정에서 발생했는지</strong>를 동일한 방식으로 분해하였다.</p>
+<p><img src="output/06_4_fixed_above_avg_top5_plus_others.png" alt="고정비 평균 대비 +200,000 RMB 이상 높은 월: 계정별 초과분 구성"></p>
+<p>분석 결과, 고정비가 평균 대비 높았던 월들에서는 다음과 같은 공통된 특징이 관찰된다.</p>
+<ul>
+<li>비용 증가는 순수한 고정비 확대라기보다는, 생산 증가·변동 대응 과정에서 발생한 <strong>인건비(정규직·시간제), 외주가공비, 유지보수비 등 준변동비 성격 비용의 일시적 확대</strong>로 해석하는 것이 타당하다.</li>
+<li>특히 생산 물량 증가, 설비 트러블 대응, 단기 프로젝트 수행 과정에서 인력 투입과 유지보수 비용이 동시에 증가하며 <strong>월 단위로 고정비처럼 인식된 사례</strong>가 다수 확인된다.</li>
+<li>문제는 증가 자체보다, 이러한 비용이 <strong>생산 정상화 이후에도 즉시 원상 복구되지 않고 다음 월까지 유지된 경우</strong>에 손익 부담이 구조화되었다는 점이다.</li>
+</ul>
+<p>즉, 고정비가 높았던 달의 핵심 리스크는 ‘고정비의 구조적 증가’라기보다,</p>
+<blockquote>
+<p><strong>일시적으로 확대된 준변동비가 적시에 축소·정상화되지 못하며 고정비처럼 고착된 상태가 일정 기간 지속된 것</strong>으로 요약된다.</p>
+</blockquote>
+<p>이러한 구간에서는, 매출 수준이 유지되더라도 일시적 비용 증가가 손익분기점(BEP)을 빠르게 끌어올려<br>
+손익 구조를 단기간에 취약하게 만드는 결과로 이어진다.</p>
+<p>따라서 고정비 관리의 핵심은 비용 증가를 완전히 차단하는 것이 아니라, <strong>생산·설비·프로젝트 대응으로 발생한 준변동비를 얼마나 빠르게 원상 복구시키는가에 있다.</strong></p>
+<p><img src="output/06_3_sales_vs_bep_with_shading.png" alt="저매출-흑자 월의 BEP 하향 이동 구조 (Baseline BEP 기준)"></p>
+<hr>
+<h3 id="7-결론-및-실행계획"><strong>7. 결론 및 실행계획</strong> </h3>
+<h5 id="결론-매출이-아니라-bep-대비-여유-폭이-문제다">**결론: “매출”이 아니라 “BEP 대비 여유 폭”이 문제다 </h5>
+<p>최근 23개월 데이터 기준, 완지아는 평균적으로 BEP를 상회하지만 <strong>여유 폭이 얇은(Thin-margin) 구조</strong>다. 따라서 위기 환경에서의 성패는 매출 확대가 아니라,</p>
+<blockquote>
+<p><strong>BEP를 낮추고, 낮아진 BEP를 얼마나 오래 유지하느냐</strong></p>
+</blockquote>
+<p>에 의해 결정된다. BEP는 다음과 같이 공헌이익률과 고정비를 관리함에 따라 급격히 변하는 경향이 있다.</p>
+<p><img src="bep_scenario.png" alt="BEP시나리오"></p>
+<h5 id="운영-기준operating-rules-앞으로는-이렇게-판단한다"><strong>운영 기준(Operating Rules): 앞으로는 이렇게 판단한다</strong> </h5>
+<p><strong>1) 매출 경보 룰 (RED / YELLOW / GREEN)</strong></p>
+<ul>
+<li>RED: 750만 미만 / YELLOW: 750~850만 / GREEN: 850만 이상 → 월말 평가가 아니라 <strong>월초부터 경보등을 켜는 운영 방식</strong>으로 전환</li>
+</ul>
+<p><strong>2) 공헌이익률은 ‘결과지표’, 구매 VE는 ‘관리지표’</strong></p>
+<ul>
+<li>공헌이익률 자체를 단기 통제하려 하기보다, VE 개선을 통해 관리</li>
+<li>MA3(단기) vs MA6(중기)로 “단기 이상”과 “구조 악화”를 구분</li>
+</ul>
+<p><strong>3) 고정비/준고정비의 핵심은 ‘증가’가 아니라 ‘원상복구 속도’</strong></p>
+<ul>
+<li>생산·설비·프로젝트 대응으로 준변동비가 일시 확대될 수는 있다.</li>
+<li>핵심은 <strong>1~2개월 내 정상화</strong>이며, 정상화 실패가 BEP를 상향 고착시킨다.</li>
+</ul>
+<h4 id="최종-요약"><strong>최종 요약</strong> </h4>
+<h3 id="완지아의-문제는-매출이-아니라-손익분기점-대비-여유-폭이다그래서-우리는-매출이-아니라-공헌이익률와-고정비를-먼저-관리해야-한다"><strong>완지아의 문제는 매출이 아니라, 손익분기점 대비 여유 폭이다.그래서 우리는 매출이 아니라 공헌이익률와 고정비를 먼저 관리해야 한다.</strong> </h3>
+<p>최근 23개월의 재무 현황을 검토한 결과 완지아의 손익 구조는 <strong>여유 폭이 얇은 구조(Thin-margin)</strong> 이다.</p>
+<p>최근 23개월 평균 기준으로 매출은 손익분기점(BEP)을 상회하고 있으나, <strong>공헌이익률(CM%) 하락이나 고정비 증가가 발생하는 순간 BEP가 즉시 상향 이동</strong>하며 손익이 단기간에 적자로 전환될 수 있는 구조적 민감성을 내포하고 있다.</p>
+<p>이 구조에서의 핵심 리스크는</p>
+<ul>
+<li>매출이 일시적으로 감소하는 것 자체가 아니라</li>
+<li><strong>BEP 대비 안전 구간이 얼마나 유지되고 있는지</strong>에 있다.</li>
+</ul>
+<p>따라서 위기 환경에서의 경영 기준은<br>
+<strong>“매출을 키운다”가 아니라, “BEP 이상 구간을 지킨다”</strong> 로 전환되어야 한다.</p>
+<p>이를 위해 본 보고서는 다음과 같이 <strong>세 가지의 운영 룰</strong>로 명확히 정의하였다.</p>
+<ol>
+<li><strong>매출을 손익 관점에서 RED / YELLOW / GREEN으로 구분</strong>하여 적자 가능성을 사전에 인지하고 대응하는 경보 체계</li>
+<li><strong>공헌이익률(CM%) 하락과 고정비 증가를 경보 기준으로 관리</strong>하여 BEP의 구조적 상승을 사전에 차단하는 통제 룰</li>
+<li>신규 프로젝트·가격 인하·비용 집행 시 <strong>“BEP에 미치는 영향”을 의사결정의 필수 기준으로 적용</strong></li>
+</ol>
+<p>이러한 운영 기준을 제도화하여, 완지아는 매출 변동성·원가 상승·수요 둔화와 같은 외부 충격 속에서도 적자 월 발생 확률을 낮추고 손익을 관리 가능한 구간에 유지하는 방향으로 운영해야 할 것이다.</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
