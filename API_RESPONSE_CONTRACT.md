@@ -17,6 +17,8 @@ The goal is to keep these three artifacts aligned at all times:
 - `monthKey` always uses `YYYY-MM`
 - amounts are returned in base unit `RMB yuan`
 - ratios are returned as decimals, not formatted percent strings
+- response amounts are rounded to 2 decimal places
+- response ratios stay as decimals and are rounded to 4 decimal places
 - nullable values must remain explicit `null`
 - route handlers must not invent ad-hoc response shapes
 - contract shapes are owned by `lib/contracts/api.ts`
@@ -205,7 +207,7 @@ Primary fixtures:
       "rankOrder": 1,
       "matchType": "tolerance",
       "salesGapAbs": 78074.37,
-      "salesGapPct": -0.0154,
+      "salesGapPct": 0.0154,
       "salesTotal": 5141613,
       "operatingProfit": 121060.35,
       "operatingMargin": 0.0235,
@@ -279,6 +281,7 @@ Nullable field rules:
 - `previousMonthFact` is `null` when the prior month is not available
 - `sameMonthLastYearFact` is `null` when the prior-year same month is not available
 - `reportSnapshot` is `null` when no generated report cache exists yet
+- `mom.baseMonthKey` and `yoy.baseMonthKey` are `null` when `baseFact` is `null`
 - delta values inside `mom` and `yoy` are `null` when a valid comparison base does not exist
 
 ## `GET /api/compare/[month]`
@@ -316,7 +319,7 @@ Primary fixtures:
       "rankOrder": 1,
       "matchType": "tolerance",
       "salesGapAbs": 78074.37,
-      "salesGapPct": -0.0154,
+      "salesGapPct": 0.0154,
       "salesTotal": 5141613,
       "operatingProfit": 121060.35,
       "operatingMargin": 0.0235,

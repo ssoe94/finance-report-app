@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import type Database from "better-sqlite3";
+import type { DatabaseSync } from "node:sqlite";
 import { getDb } from "./db";
 import { buildAlertsForFacts } from "./alerts";
 import type {
@@ -58,7 +58,7 @@ export type ReportSnapshotRecord = {
 };
 
 function upsertWorkbook(
-  db: Database.Database,
+  db: DatabaseSync,
   args: PersistArgs
 ): string {
   const id = createId("wb");
@@ -99,7 +99,7 @@ function upsertWorkbook(
 }
 
 function insertValidations(
-  db: Database.Database,
+  db: DatabaseSync,
   workbookId: string,
   validation: ParserOutput["validation"]
 ) {
@@ -127,7 +127,7 @@ function insertValidations(
   }
 }
 
-function clearWorkbookFacts(db: Database.Database, workbookId: string) {
+function clearWorkbookFacts(db: DatabaseSync, workbookId: string) {
   const factRows = db
     .prepare("SELECT id FROM monthly_facts WHERE workbook_id = ?")
     .all(workbookId) as Array<{ id: string }>;
@@ -148,7 +148,7 @@ function clearWorkbookFacts(db: Database.Database, workbookId: string) {
 }
 
 function upsertMonthlyFact(
-  db: Database.Database,
+  db: DatabaseSync,
   workbookId: string,
   fact: MonthlyFact
 ): string {
@@ -241,7 +241,7 @@ function upsertMonthlyFact(
   return row.id;
 }
 
-function replaceAlerts(db: Database.Database, alerts: AlertResult[]) {
+function replaceAlerts(db: DatabaseSync, alerts: AlertResult[]) {
   db.prepare("DELETE FROM alert_results").run();
 
   const factLookup = db.prepare(
@@ -277,7 +277,7 @@ function replaceAlerts(db: Database.Database, alerts: AlertResult[]) {
   }
 }
 
-function getAllAvailableTotalFacts(db: Database.Database): MonthlyFact[] {
+function getAllAvailableTotalFacts(db: DatabaseSync): MonthlyFact[] {
   const rows = db
     .prepare(
       `
@@ -331,7 +331,7 @@ function getAllAvailableTotalFacts(db: Database.Database): MonthlyFact[] {
 }
 
 function refreshSimilarMonthMatches(
-  db: Database.Database,
+  db: DatabaseSync,
   facts: MonthlyFact[],
   limit = 3
 ) {

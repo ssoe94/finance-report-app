@@ -3,3 +3,9 @@ node_modules
 .env
 *.log
 dist
+tsconfig.tsbuildinfo
+.codex-runtime
+storage/db/*.sqlite
+storage/db/*.sqlite-shm
+storage/db/*.sqlite-wal
+storage/uploads/*.xlsx

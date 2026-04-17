@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import Database from "better-sqlite3";
+import { DatabaseSync } from "node:sqlite";
 
-let dbInstance: Database.Database | null = null;
+let dbInstance: DatabaseSync | null = null;
 
 function ensureDirectory(targetPath: string) {
   const directory = path.dirname(targetPath);
@@ -19,8 +19,8 @@ export function getDb() {
     path.join(process.cwd(), "storage", "db", "finance-report.sqlite");
 
   ensureDirectory(dbPath);
-  dbInstance = new Database(dbPath);
-  dbInstance.pragma("journal_mode = WAL");
+  dbInstance = new DatabaseSync(dbPath);
+  dbInstance.exec("PRAGMA journal_mode = WAL");
 
   const schemaPath = path.join(process.cwd(), "monthly_data_store.sql");
   const schema = fs.readFileSync(schemaPath, "utf8");

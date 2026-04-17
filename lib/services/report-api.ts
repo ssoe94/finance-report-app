@@ -6,6 +6,11 @@ import {
   getSimilarMonths
 } from "../repository";
 import {
+  roundAmount,
+  roundDynamicMetric,
+  roundRatioDecimal
+} from "../format";
+import {
   getPreviousMonthKey,
   getSameMonthLastYearKey,
   isValidMonthKey
@@ -29,20 +34,20 @@ function toReportFact(
   }
 
   return {
-    salesTotal: fact.salesTotal,
-    grossProfit: fact.grossProfit,
-    variableCost: fact.variableCost,
-    fixedCost: fact.fixedCost,
-    semiFixedCost: fact.semiFixedCost,
-    discretionaryCost: fact.discretionaryCost,
-    contributionMargin: fact.contributionMargin,
-    contributionMarginRatio: fact.contributionMarginRatio,
-    operatingProfit: fact.operatingProfit,
-    operatingMargin: fact.operatingMargin,
-    variableCostRatio: fact.variableCostRatio,
-    fixedCostRatio: fact.fixedCostRatio,
-    bepSales: fact.bepSales,
-    safetyMargin: fact.safetyMargin
+    salesTotal: roundAmount(fact.salesTotal),
+    grossProfit: roundAmount(fact.grossProfit),
+    variableCost: roundAmount(fact.variableCost),
+    fixedCost: roundAmount(fact.fixedCost),
+    semiFixedCost: roundAmount(fact.semiFixedCost),
+    discretionaryCost: roundAmount(fact.discretionaryCost),
+    contributionMargin: roundAmount(fact.contributionMargin),
+    contributionMarginRatio: roundRatioDecimal(fact.contributionMarginRatio),
+    operatingProfit: roundAmount(fact.operatingProfit),
+    operatingMargin: roundRatioDecimal(fact.operatingMargin),
+    variableCostRatio: roundRatioDecimal(fact.variableCostRatio),
+    fixedCostRatio: roundRatioDecimal(fact.fixedCostRatio),
+    bepSales: roundAmount(fact.bepSales),
+    safetyMargin: roundRatioDecimal(fact.safetyMargin)
   };
 }
 
@@ -63,12 +68,11 @@ function toReportBaseFact(
 
 function buildDelta(
   target: ReturnType<typeof getCanonicalMonthlyFact>,
-  base: ReturnType<typeof getCanonicalMonthlyFact>,
-  fallbackMonthKey: string | null
+  base: ReturnType<typeof getCanonicalMonthlyFact>
 ): ReportDeltaContract {
   if (!target || !base) {
     return {
-      baseMonthKey: fallbackMonthKey,
+      baseMonthKey: null,
       baseFact: null,
       salesDelta: null,
       salesDeltaRatio: null,
@@ -97,10 +101,10 @@ function buildDelta(
   return {
     baseMonthKey: base.monthKey,
     baseFact: toReportBaseFact(base),
-    salesDelta,
-    salesDeltaRatio,
-    operatingProfitDelta,
-    operatingMarginDelta
+    salesDelta: roundAmount(salesDelta),
+    salesDeltaRatio: roundRatioDecimal(salesDeltaRatio),
+    operatingProfitDelta: roundAmount(operatingProfitDelta),
+    operatingMarginDelta: roundRatioDecimal(operatingMarginDelta)
   };
 }
 
@@ -128,17 +132,17 @@ function buildRawMetricComparison(
       metricKey,
       sourceLabel: targetMetric?.sourceLabel ?? matchMetric?.sourceLabel ?? metricKey,
       tagClass: targetMetric?.tagClass ?? matchMetric?.tagClass ?? "unknown",
-      targetAmountValue,
-      targetRatioValue,
-      matchAmountValue,
-      matchRatioValue,
+      targetAmountValue: roundAmount(targetAmountValue),
+      targetRatioValue: roundRatioDecimal(targetRatioValue),
+      matchAmountValue: roundAmount(matchAmountValue),
+      matchRatioValue: roundRatioDecimal(matchRatioValue),
       deltaAmountValue:
         targetAmountValue !== null && matchAmountValue !== null
-          ? targetAmountValue - matchAmountValue
+          ? roundAmount(targetAmountValue - matchAmountValue)
           : null,
       deltaRatioValue:
         targetRatioValue !== null && matchRatioValue !== null
-          ? targetRatioValue - matchRatioValue
+          ? roundRatioDecimal(targetRatioValue - matchRatioValue)
           : null
     };
 
@@ -183,28 +187,28 @@ export function getReportApiResponse(
     fact: toReportFact(selected) as ReportFactContract,
     previousMonthFact: toReportBaseFact(previousMonthFact),
     sameMonthLastYearFact: toReportBaseFact(sameMonthLastYearFact),
-    mom: buildDelta(selected, previousMonthFact, previousMonthKey),
-    yoy: buildDelta(selected, sameMonthLastYearFact, sameMonthLastYearKey),
+    mom: buildDelta(selected, previousMonthFact),
+    yoy: buildDelta(selected, sameMonthLastYearFact),
     alerts: getMonthlyAlerts(monthKey).map((alert) => ({
       priority: alert.priority,
       ruleCode: alert.rule_code,
       description: alert.description,
-      actualValue: alert.actual_value,
-      baselineValue: alert.baseline_value,
-      deltaValue: alert.delta_value
+      actualValue: roundDynamicMetric(alert.actual_value),
+      baselineValue: roundDynamicMetric(alert.baseline_value),
+      deltaValue: roundDynamicMetric(alert.delta_value)
     })),
     similarMonths: getSimilarMonths(monthKey, 3, entityCode).map((item) => ({
       monthKey: item.monthKey,
       entityCode: item.entityCode,
       rankOrder: item.rankOrder,
       matchType: item.matchType,
-      salesGapAbs: item.salesGapAbs,
-      salesGapPct: item.salesGapPct,
-      salesTotal: item.salesTotal,
-      operatingProfit: item.operatingProfit,
-      operatingMargin: item.operatingMargin,
-      variableCostRatio: item.variableCostRatio,
-      fixedCostRatio: item.fixedCostRatio
+      salesGapAbs: roundAmount(item.salesGapAbs),
+      salesGapPct: roundRatioDecimal(item.salesGapPct),
+      salesTotal: roundAmount(item.salesTotal),
+      operatingProfit: roundAmount(item.operatingProfit),
+      operatingMargin: roundRatioDecimal(item.operatingMargin),
+      variableCostRatio: roundRatioDecimal(item.variableCostRatio),
+      fixedCostRatio: roundRatioDecimal(item.fixedCostRatio)
     })),
     reportSnapshot: getLatestReportSnapshot(monthKey, entityCode) ?? null
   };
@@ -228,13 +232,13 @@ export function getCompareApiResponse(
     entityCode: item.entityCode,
     rankOrder: item.rankOrder,
     matchType: item.matchType,
-    salesGapAbs: item.salesGapAbs,
-    salesGapPct: item.salesGapPct,
-    salesTotal: item.salesTotal,
-    operatingProfit: item.operatingProfit,
-    operatingMargin: item.operatingMargin,
-    variableCostRatio: item.variableCostRatio,
-    fixedCostRatio: item.fixedCostRatio
+    salesGapAbs: roundAmount(item.salesGapAbs),
+    salesGapPct: roundRatioDecimal(item.salesGapPct),
+    salesTotal: roundAmount(item.salesTotal),
+    operatingProfit: roundAmount(item.operatingProfit),
+    operatingMargin: roundRatioDecimal(item.operatingMargin),
+    variableCostRatio: roundRatioDecimal(item.variableCostRatio),
+    fixedCostRatio: roundRatioDecimal(item.fixedCostRatio)
   }));
 
   const targetMetrics = getMonthlyRawMetrics(monthKey, entityCode);
@@ -251,11 +255,11 @@ export function getCompareApiResponse(
     monthKey,
     entityCode,
     target: {
-      salesTotal: target.salesTotal,
-      operatingProfit: target.operatingProfit,
-      operatingMargin: target.operatingMargin,
-      variableCostRatio: target.variableCostRatio,
-      fixedCostRatio: target.fixedCostRatio
+      salesTotal: roundAmount(target.salesTotal),
+      operatingProfit: roundAmount(target.operatingProfit),
+      operatingMargin: roundRatioDecimal(target.operatingMargin),
+      variableCostRatio: roundRatioDecimal(target.variableCostRatio),
+      fixedCostRatio: roundRatioDecimal(target.fixedCostRatio)
     },
     matches,
     rawComparison

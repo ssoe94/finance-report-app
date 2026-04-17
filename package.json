@@ -12,13 +12,11 @@
     "validate:api-examples": "tsx docs/api/examples/validate.ts"
   },
   "dependencies": {
-    "better-sqlite3": "^11.8.1",
     "next": "^15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.12",
     "@types/node": "^22.14.1",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",

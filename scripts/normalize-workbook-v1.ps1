@@ -121,10 +121,16 @@ function Convert-CellMap {
 function Resolve-SnapshotParts {
     param([string]$FileName)
 
-    if ($FileName -match "([0-9]{4})([0-9]{2})") {
+    $matchesFound = [System.Text.RegularExpressions.Regex]::Matches(
+        $FileName,
+        "([0-9]{4})(0[1-9]|1[0-2])"
+    )
+
+    if ($matchesFound.Count -gt 0) {
+        $lastMatch = $matchesFound[$matchesFound.Count - 1]
         return @{
-            Year = [int]$matches[1]
-            Month = [int]$matches[2]
+            Year = [int]$lastMatch.Groups[1].Value
+            Month = [int]$lastMatch.Groups[2].Value
         }
     }
 

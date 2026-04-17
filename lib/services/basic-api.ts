@@ -1,4 +1,5 @@
 import { getAvailableMonths, getDashboardAlerts, getRecentUploadHistory } from "../repository";
+import { roundAmount, roundRatioDecimal } from "../format";
 import type {
   MonthsApiResponse,
   UploadPostSuccessResponse,
@@ -15,9 +16,9 @@ export function getMonthsApiResponse(): MonthsApiResponse {
       monthKey: month.monthKey,
       available: Boolean(month.isAvailable),
       hasAlert: alertMonthSet.has(month.monthKey),
-      salesTotal: month.salesTotal,
-      operatingProfit: month.operatingProfit,
-      operatingMargin: month.operatingMargin
+      salesTotal: roundAmount(month.salesTotal),
+      operatingProfit: roundAmount(month.operatingProfit),
+      operatingMargin: roundRatioDecimal(month.operatingMargin)
     }))
   };
 }
