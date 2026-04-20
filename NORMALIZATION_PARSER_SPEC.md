@@ -96,6 +96,28 @@ Extract source rows into a row-level structure before canonical mapping.
 
 Map source row labels into canonical metric keys using the alias dictionary.
 
+Rule lock:
+
+- label matching is primary
+- row-number mapping is fallback only
+- duplicate source labels must use positional disambiguation when necessary
+
+Current audited duplicate-label cases:
+
+- `福利费`:
+  - manufacturing-area row -> `plant_welfare`
+  - SG&A-area row -> `welfare`
+- `其他`:
+  - manufacturing-area row -> `other_mfg`
+  - SG&A-area row -> `other_sga`
+
+Current audited row-shift cases:
+
+- `销售利润` is row 44 in `202412`, but row 43 in `202512` / `202603`
+- `利润总额` is row 47 in `202412`, but row 46 in `202512` / `202603`
+
+This confirms that hardcoded row-only parsing is unsafe for production use.
+
 ### 6. Classify raw metrics
 
 Assign raw metric tags:
@@ -115,6 +137,8 @@ Generate `MonthlyFact` records keyed by:
 
 Derived metric rule lock:
 
+- top-level `operatingProfit` is sourced from workbook label `利润总额`
+- workbook label `销售利润` is preserved as `sales_profit` in raw metrics only
 - `fixed_cost = core_fixed + semi_fixed`
 - `semi_fixed_cost = semi_fixed subtotal only`
 - `core_fixed` remains available only in raw metric tags, not as a top-level
@@ -129,6 +153,8 @@ Validation categories:
 - duplicate month/entity candidates
 - placeholder/future month detection
 - numeric parse issues
+- label ambiguity detection for duplicated labels
+- source-label audit drift versus known workbook patterns
 
 Severity rule:
 
@@ -207,6 +233,7 @@ Parser-relevant version bumps should be treated as data-contract changes:
 - alias dictionary version
 - metric classification logic version
 - alert rule version
+- source-label disambiguation logic version
 
 When one of these changes, canonical facts or report snapshots may require
 regeneration.

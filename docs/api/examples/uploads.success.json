@@ -1,17 +1,24 @@
 {
   "uploads": [
     {
-      "id": "wb_202603_total",
+      "id": "wb_0c029652-f90f-4d54-8327-ac6789293ce5",
       "sourceFileName": "损益报告_202603.xlsx",
       "status": "ready",
-      "uploadedAt": "2026-04-17T09:00:00.000Z",
+      "uploadedAt": "2026-04-20T00:21:24.420Z",
       "parserVersion": "powershell-v0.2"
     },
     {
-      "id": "wb_202512_total",
+      "id": "wb_78b03149-4ba6-4a60-b5b0-be398b24c9b2",
       "sourceFileName": "损益报告_202512.xlsx",
       "status": "ready",
-      "uploadedAt": "2026-04-16T08:45:00.000Z",
+      "uploadedAt": "2026-04-20T00:21:20.337Z",
+      "parserVersion": "powershell-v0.2"
+    },
+    {
+      "id": "wb_17a68ff5-dd40-4c95-9322-bce67ed5f950",
+      "sourceFileName": "损益报告_202412.xlsx",
+      "status": "ready",
+      "uploadedAt": "2026-04-20T00:21:17.091Z",
       "parserVersion": "powershell-v0.2"
     }
   ]

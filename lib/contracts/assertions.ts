@@ -2,6 +2,8 @@ import type {
   ApiErrorResponse,
   CompareApiResponse,
   MonthsApiResponse,
+  ReportGenerateLlmDeferredResponse,
+  ReportGenerateApiResponse,
   ReportApiResponse,
   UploadPostErrorResponse,
   UploadPostSuccessResponse,
@@ -97,6 +99,46 @@ export function assertCompareApiResponse(value: unknown): asserts value is Compa
     isNullableNumber(value.target.operatingMargin),
     "Compare target must contain nullable operatingMargin."
   );
+}
+
+export function assertReportGenerateApiResponse(
+  value: unknown
+): asserts value is ReportGenerateApiResponse {
+  assert(isObject(value), "Report generate response must be an object.");
+  assert(value.ok === true, "Report generate response must have ok=true.");
+  assert(typeof value.generated === "boolean", "Report generate response must contain generated.");
+  assert(typeof value.monthKey === "string", "Report generate response must contain monthKey.");
+  assert(typeof value.entityCode === "string", "Report generate response must contain entityCode.");
+  assert(isObject(value.reportSnapshot), "Report generate response must contain reportSnapshot object.");
+  assert(isObject(value.executiveSummary), "Report generate response must contain executiveSummary object.");
+  assert(
+    Array.isArray(value.executiveSummary.kpiCallouts),
+    "Executive summary must contain kpiCallouts array."
+  );
+  assert(
+    Array.isArray(value.executiveSummary.sections),
+    "Executive summary must contain sections array."
+  );
+  assert(
+    Array.isArray(value.executiveSummary.actions),
+    "Executive summary must contain actions array."
+  );
+}
+
+export function assertReportGenerateLlmDeferredResponse(
+  value: unknown
+): asserts value is ReportGenerateLlmDeferredResponse {
+  assert(isObject(value), "Report LLM generate response must be an object.");
+  assert(value.ok === false, "Report LLM generate response must have ok=false.");
+  assert(typeof value.monthKey === "string", "Report LLM generate response must contain monthKey.");
+  assert(typeof value.entityCode === "string", "Report LLM generate response must contain entityCode.");
+  assert(value.status === "deferred", "Report LLM generate response must contain deferred status.");
+  assert(
+    value.blockedBy === "llm_server_not_configured",
+    "Report LLM generate response must contain blockedBy."
+  );
+  assert(value.provider === null, "Report LLM generate response must contain provider=null.");
+  assert(typeof value.message === "string", "Report LLM generate response must contain message.");
 }
 
 export function assertMonthsApiResponse(value: unknown): asserts value is MonthsApiResponse {

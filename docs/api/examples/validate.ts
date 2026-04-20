@@ -5,7 +5,9 @@ import {
   assertCompareApiResponse,
   assertCompareMetricPayload,
   assertMonthsApiResponse,
+  assertReportGenerateLlmDeferredResponse,
   assertNullableReportFieldsForContract,
+  assertReportGenerateApiResponse,
   assertReportApiResponse,
   assertUploadsApiResponse
 } from "../../../lib/contracts/assertions";
@@ -94,6 +96,58 @@ function validateCompareErrors() {
   assertExactKeys(missingPayload, ["message"], "compare-not-found.404.json");
 }
 
+function validateGenerateReport() {
+  const successPayload = readFixture("reports-generate-2026-03.success.json");
+  const invalidPayload = readFixture("reports-generate-invalid-month.400.json");
+  const missingPayload = readFixture("reports-generate-not-found.404.json");
+
+  assertReportGenerateApiResponse(successPayload);
+  assertApiErrorResponse(invalidPayload);
+  assertApiErrorResponse(missingPayload);
+
+  assertExactKeys(
+    successPayload,
+    ["ok", "generated", "monthKey", "entityCode", "reportSnapshot", "executiveSummary"],
+    "reports-generate-2026-03.success.json"
+  );
+  assertExactKeys(
+    invalidPayload,
+    ["message"],
+    "reports-generate-invalid-month.400.json"
+  );
+  assertExactKeys(
+    missingPayload,
+    ["message"],
+    "reports-generate-not-found.404.json"
+  );
+}
+
+function validateGenerateLlmReport() {
+  const deferredPayload = readFixture("reports-generate-llm.deferred.501.json");
+  const invalidPayload = readFixture("reports-generate-llm-invalid-month.400.json");
+  const missingPayload = readFixture("reports-generate-llm-not-found.404.json");
+
+  assertReportGenerateLlmDeferredResponse(deferredPayload);
+  assertApiErrorResponse(invalidPayload);
+  assertApiErrorResponse(missingPayload);
+
+  assertExactKeys(
+    deferredPayload,
+    ["ok", "monthKey", "entityCode", "status", "blockedBy", "provider", "message"],
+    "reports-generate-llm.deferred.501.json"
+  );
+  assertExactKeys(
+    invalidPayload,
+    ["message"],
+    "reports-generate-llm-invalid-month.400.json"
+  );
+  assertExactKeys(
+    missingPayload,
+    ["message"],
+    "reports-generate-llm-not-found.404.json"
+  );
+}
+
 function validateMonths() {
   const payload = readFixture("months.success.json");
   assertMonthsApiResponse(payload);
@@ -111,6 +165,8 @@ function main() {
   validateReportErrors();
   validateCompareSuccess();
   validateCompareErrors();
+  validateGenerateReport();
+  validateGenerateLlmReport();
   validateMonths();
   validateUploads();
 

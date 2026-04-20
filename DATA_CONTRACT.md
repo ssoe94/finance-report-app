@@ -147,6 +147,10 @@ Core output metrics:
 
 Important definition lock:
 
+- top-level `operating_profit` and `operating_margin` are computed from the
+  workbook row labeled `利润总额`
+- workbook row `销售利润` is preserved separately as the raw metric
+  `sales_profit`
 - `fixed_cost` is always `core_fixed + semi_fixed`
 - `semi_fixed_cost` stores only the semi-fixed subtotal
 - `core_fixed` is not stored as a standalone top-level fact column in
@@ -154,6 +158,52 @@ Important definition lock:
 - `core_fixed` remains available only through raw metric tags
 
 This rule prevents ambiguity between analysis logic and storage schema.
+
+## Audited Source Label Findings
+
+The current contract has been checked against:
+
+- `损益报告_202412.xlsx`
+- `损益报告_202512.xlsx`
+- `损益报告_202603.xlsx`
+
+Audit result:
+
+- most core labels are stable across all audited workbooks
+- several rows move by `+1` in the 2024 workbook versus 2025/2026
+- parser logic must therefore be label-first, not row-first
+
+Observed row-shift examples:
+
+- `销售利润`: row 44 in `202412`, row 43 in `202512` and `202603`
+- `利润总额`: row 47 in `202412`, row 46 in `202512` and `202603`
+- `销售费用`: row 35 in `202412`, row 34 in `202512` and `202603`
+- `管理，财务费用`: row 36 in `202412`, row 35 in `202512` and `202603`
+
+Observed duplicate-label cases that require positional disambiguation:
+
+- `福利费`
+  - manufacturing-area row in `202412` should map to `plant_welfare`
+  - SG&A-area row should map to `welfare`
+- `其他`
+  - manufacturing-area row should map to `other_mfg`
+  - SG&A-area row should map to `other_sga`
+
+Observed labels that are extracted but not promoted to top-level monthly facts:
+
+- `产品销售额（自产）`
+- `产品销售成本（自产）`
+- `产品销售毛利（自产）`
+- `产品销售额（外发）`
+- `产品销售成本（外发）`
+- `产品销售毛利（外发）`
+- `商品销售额（二级）`
+- `商品销售成本（二级）`
+- `商品销售毛利（二级）`
+- `生产金额`
+
+These remain source-structure rows for auditability, but V1 reporting does not
+promote them into top-level API metrics.
 
 ## Raw Metric Tag Contract
 
@@ -200,8 +250,11 @@ The alias dictionary must be versioned and centrally managed.
 Examples:
 
 - sales aliases map to `sales_total`
-- operating profit aliases map to `operating_profit`
+- `利润总额` maps to top-level `operating_profit`
+- `销售利润` maps to raw metric `sales_profit`
 - SG&A aliases map to selling/admin-related canonical keys
+- duplicate labels such as `福利费` and `其他` must use row-position
+  disambiguation in addition to text alias matching
 
 Alias updates are contract-changing events and must trigger downstream cache
 review.

@@ -1,11 +1,14 @@
 import { getMonthsApiResponse, getUploadsApiResponse, toUploadPostSuccessResponse } from "./basic-api";
 import { isValidMonthKey } from "../month";
 import { getCompareApiResponse, getReportApiResponse } from "./report-api";
+import { generateExecutiveSummary } from "./executive-summary";
 import { ingestUploadedWorkbook } from "../server/parser";
 import type {
   ApiErrorResponse,
   CompareApiResponse,
   MonthsApiResponse,
+  ReportGenerateLlmDeferredResponse,
+  ReportGenerateApiResponse,
   ReportApiResponse,
   UploadPostErrorResponse,
   UploadPostSuccessResponse,
@@ -76,6 +79,77 @@ export function handleGetCompareMonth(
   return {
     status: 200,
     body: response
+  };
+}
+
+export function handlePostGenerateReport(
+  month: string,
+  deps: {
+    isValidMonthKey: typeof isValidMonthKey;
+    generateExecutiveSummary: typeof generateExecutiveSummary;
+  } = {
+    isValidMonthKey,
+    generateExecutiveSummary
+  }
+): HandlerResult<ReportGenerateApiResponse> {
+  if (!deps.isValidMonthKey(month)) {
+    return {
+      status: 400,
+      body: { message: "Invalid month parameter. Expected YYYY-MM." }
+    };
+  }
+
+  const response = deps.generateExecutiveSummary(month);
+  if (!response) {
+    return {
+      status: 404,
+      body: { message: `Report not found for ${month}` }
+    };
+  }
+
+  return {
+    status: 200,
+    body: response
+  };
+}
+
+export function handlePostGenerateLlmReport(
+  month: string,
+  deps: {
+    isValidMonthKey: typeof isValidMonthKey;
+    getReportApiResponse: typeof getReportApiResponse;
+  } = {
+    isValidMonthKey,
+    getReportApiResponse
+  }
+): HandlerResult<ReportGenerateLlmDeferredResponse> {
+  if (!deps.isValidMonthKey(month)) {
+    return {
+      status: 400,
+      body: { message: "Invalid month parameter. Expected YYYY-MM." }
+    };
+  }
+
+  const report = deps.getReportApiResponse(month);
+  if (!report) {
+    return {
+      status: 404,
+      body: { message: `Report not found for ${month}` }
+    };
+  }
+
+  return {
+    status: 501,
+    body: {
+      ok: false,
+      monthKey: month,
+      entityCode: report.entityCode,
+      status: "deferred",
+      blockedBy: "llm_server_not_configured",
+      provider: null,
+      message:
+        "LLM executive summary generation is deferred until the dedicated LLM server is configured."
+    }
   };
 }
 

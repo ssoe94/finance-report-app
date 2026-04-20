@@ -1,10 +1,17 @@
-export function formatCurrencyCompact(value: number | null): string {
+import type { Locale } from "./i18n";
+
+export function formatCurrencyCompact(
+  value: number | null,
+  locale: Locale = "ko"
+): string {
   if (value === null || Number.isNaN(value)) {
     return "-";
   }
 
   const tenThousands = value / 10_000;
-  return `${tenThousands.toFixed(1)} x10k RMB`;
+  return locale === "ko"
+    ? `${tenThousands.toFixed(1)}만 RMB`
+    : `${tenThousands.toFixed(1)}万 RMB`;
 }
 
 export function formatPercent(value: number | null): string {

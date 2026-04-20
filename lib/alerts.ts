@@ -18,7 +18,7 @@ export function buildAlertsForFacts(facts: MonthlyFact[]): AlertResult[] {
         baselineValue: 0,
         deltaValue: fact.operatingMargin,
         description:
-          "Operating margin fell to zero or below and needs immediate review."
+          "영업이익률이 0 이하로 떨어져 즉시 점검이 필요합니다。营业利润率降至 0 或以下，需要立即复盘。"
       });
     }
 
@@ -55,7 +55,7 @@ export function buildAlertsForFacts(facts: MonthlyFact[]): AlertResult[] {
           baselineValue: previous.operatingProfit,
           deltaValue: fact.operatingProfit - previous.operatingProfit,
           description:
-            "Sales stayed roughly flat while operating profit fell, suggesting cost structure deterioration."
+            "매출은 비슷한 수준인데 영업이익이 하락해 원가 구조 악화 가능성이 있습니다。销售额基本持平但营业利润下滑，提示成本结构可能恶化。"
         });
       }
 
@@ -73,7 +73,7 @@ export function buildAlertsForFacts(facts: MonthlyFact[]): AlertResult[] {
           actualValue: fact.fixedCostRatio,
           baselineValue: previous.fixedCostRatio,
           deltaValue: fact.fixedCostRatio - previous.fixedCostRatio,
-          description: "Fixed cost burden increased versus the prior month."
+          description: "고정비 부담이 전월 대비 상승했습니다。固定费用负担较上月上升。"
         });
       }
     }

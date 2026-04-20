@@ -62,6 +62,26 @@ export type ReportSnapshotContract = {
   markdownBody: string | null;
 };
 
+export type ExecutiveSummarySectionContract = {
+  title: string;
+  points: string[];
+};
+
+export type ExecutiveSummaryPayloadContract = {
+  monthKey: string;
+  entityCode: EntityCode;
+  oneLineSummary: string;
+  kpiCallouts: Array<{
+    label: string;
+    value: number | null;
+    unit: "amount" | "ratio";
+    commentary: string;
+  }>;
+  sections: ExecutiveSummarySectionContract[];
+  actions: string[];
+  generatedAt: string;
+};
+
 export type ReportApiResponse = {
   monthKey: string;
   entityCode: EntityCode;
@@ -157,5 +177,24 @@ export type ApiErrorResponse = {
 
 export type UploadPostErrorResponse = {
   ok: false;
+  message: string;
+};
+
+export type ReportGenerateApiResponse = {
+  ok: true;
+  generated: boolean;
+  monthKey: string;
+  entityCode: EntityCode;
+  reportSnapshot: ReportSnapshotContract;
+  executiveSummary: ExecutiveSummaryPayloadContract;
+};
+
+export type ReportGenerateLlmDeferredResponse = {
+  ok: false;
+  monthKey: string;
+  entityCode: EntityCode;
+  status: "deferred";
+  blockedBy: "llm_server_not_configured";
+  provider: null;
   message: string;
 };

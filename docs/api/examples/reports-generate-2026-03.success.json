@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "generated": true,
+  "monthKey": "2026-03",
+  "entityCode": "TOTAL",
+  "reportSnapshot": {
+    "id": "snapshot_8b570349-01db-45dc-854a-3cd93b6fd1b0",
+    "reportType": "executive_summary",
+    "inputHash": "a7941f441c3b4d1bcaae9aca2a7b44b6fab1681f8a2827b44eeb2bf4b316e9eb",
+    "generatedAt": "2026-04-20T00:22:03.762Z",
+    "markdownBody": "# 2026-03 Executive Summary\n\n## This Month in One Line\n\n2026-03 closed at 506.4 x10k RMB revenue and -16.4 x10k RMB operating profit (-3.2% margin); revenue recovered versus last month while profitability improved sequentially."
+  },
+  "executiveSummary": {
+    "monthKey": "2026-03",
+    "entityCode": "TOTAL",
+    "oneLineSummary": "2026-03 closed at 506.4 x10k RMB revenue and -16.4 x10k RMB operating profit (-3.2% margin); revenue recovered versus last month while profitability improved sequentially.",
+    "kpiCallouts": [
+      {
+        "label": "Revenue",
+        "value": 5063538.63,
+        "unit": "amount",
+        "commentary": "Current month revenue with month-over-month change of 120.8 x10k RMB."
+      },
+      {
+        "label": "Operating profit",
+        "value": -163871.76,
+        "unit": "amount",
+        "commentary": "Sequential change of 43.8 x10k RMB."
+      },
+      {
+        "label": "Operating margin",
+        "value": -0.0324,
+        "unit": "ratio",
+        "commentary": "Current profitability level after cost absorption."
+      },
+      {
+        "label": "Variable cost ratio",
+        "value": 0.5277,
+        "unit": "ratio",
+        "commentary": "Tracks production cost conversion against revenue."
+      },
+      {
+        "label": "Fixed cost burden",
+        "value": 0.6734,
+        "unit": "ratio",
+        "commentary": "Shows the share of revenue currently consumed by fixed and semi-fixed costs."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Key Changes",
+        "points": [
+          "Revenue changed 120.8 x10k RMB month over month to 506.4 x10k RMB.",
+          "Operating profit changed 43.8 x10k RMB and operating margin now sits at -3.2%.",
+          "Variable cost ratio is 52.8% and fixed cost burden is 67.3%."
+        ]
+      },
+      {
+        "title": "Risk Signals",
+        "points": [
+          "op_margin_non_positive: Operating margin fell to zero or below and needs immediate review."
+        ]
+      },
+      {
+        "title": "Similar Revenue Benchmark",
+        "points": [
+          "2025-12 is the nearest revenue peer with a sales gap of 1.5%.",
+          "That peer delivered 2.4% operating margin versus -3.2% this month.",
+          "Its fixed cost burden was 66.6% versus 67.3% in the target month."
+        ]
+      }
+    ],
+    "actions": [
+      "Run a margin recovery review on the top variable and semi-fixed cost lines before the next month close.",
+      "Use the closest revenue peer as the benchmark for restoring operating margin and fixed cost discipline.",
+      "Hold discretionary and semi-fixed spending flat until revenue conversion is consistently above break-even coverage."
+    ],
+    "generatedAt": "2026-04-20T00:22:03.760Z"
+  }
+}

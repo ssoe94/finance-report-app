@@ -395,6 +395,175 @@ Nullable field rules:
 
 - metric-level fields remain `null` when either target or match raw metric is missing
 
+## `POST /api/reports/[month]/generate`
+
+Purpose:
+
+- generate or refresh the cached executive summary snapshot for one selected month
+
+Contract type:
+
+- `ReportGenerateApiResponse`
+
+Primary fixtures:
+
+- `docs/api/examples/reports-generate-2026-03.success.json`
+- `docs/api/examples/reports-generate-invalid-month.400.json`
+- `docs/api/examples/reports-generate-not-found.404.json`
+
+```json
+{
+  "ok": true,
+  "generated": true,
+  "monthKey": "2026-03",
+  "entityCode": "TOTAL",
+  "reportSnapshot": {
+    "id": "rpt_exec_202603_total",
+    "reportType": "executive_summary",
+    "inputHash": "2b2dc5c2b88792211aee1be7f5022da63d17d0de8f5a76ea5aa0d74ec88a08d4",
+    "generatedAt": "2026-04-20T09:00:00.000Z",
+    "markdownBody": "# 2026-03 Executive Summary"
+  },
+  "executiveSummary": {
+    "monthKey": "2026-03",
+    "entityCode": "TOTAL",
+    "oneLineSummary": "2026-03 closed at 506.4 x10k RMB revenue and -16.4 x10k RMB operating profit (-3.2% margin); revenue recovered versus last month while profitability improved sequentially.",
+    "kpiCallouts": [
+      {
+        "label": "Revenue",
+        "value": 5063538.63,
+        "unit": "amount",
+        "commentary": "Current month revenue with month-over-month change of 120.8 x10k RMB."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Key Changes",
+        "points": [
+          "Revenue changed 120.8 x10k RMB month over month to 506.4 x10k RMB."
+        ]
+      }
+    ],
+    "actions": [
+      "Run a margin recovery review on the top variable and semi-fixed cost lines before the next month close."
+    ],
+    "generatedAt": "2026-04-20T09:00:00.000Z"
+  }
+}
+```
+
+Error response examples:
+
+400 invalid month:
+
+```json
+{
+  "message": "Invalid month parameter. Expected YYYY-MM."
+}
+```
+
+404 month not found:
+
+```json
+{
+  "message": "Report not found for 2024-01"
+}
+```
+
+Required top-level fields:
+
+- `ok`
+- `generated`
+- `monthKey`
+- `entityCode`
+- `reportSnapshot`
+- `executiveSummary`
+
+Optional top-level fields:
+
+- none
+
+Nullable fields:
+
+- `reportSnapshot.markdownBody`
+- any `value` field inside `executiveSummary.kpiCallouts`
+
+Nullable field rules:
+
+- `generated=false` means an existing snapshot with the same `inputHash` was reused
+- `reportSnapshot.markdownBody` may be `null` if markdown persistence is intentionally disabled in a future revision
+- `executiveSummary.kpiCallouts[].value` remains `null` when the underlying report metric is unavailable
+
+## `POST /api/reports/[month]/generate-llm`
+
+Purpose:
+
+- reserve the future LLM-based executive summary generation endpoint
+- return a deferred response until the dedicated LLM server is configured
+
+Contract type:
+
+- `ReportGenerateLlmDeferredResponse`
+
+Primary fixtures:
+
+- `docs/api/examples/reports-generate-llm.deferred.501.json`
+- `docs/api/examples/reports-generate-llm-invalid-month.400.json`
+- `docs/api/examples/reports-generate-llm-not-found.404.json`
+
+```json
+{
+  "ok": false,
+  "monthKey": "2026-03",
+  "entityCode": "TOTAL",
+  "status": "deferred",
+  "blockedBy": "llm_server_not_configured",
+  "provider": null,
+  "message": "LLM executive summary generation is deferred until the dedicated LLM server is configured."
+}
+```
+
+Error response examples:
+
+400 invalid month:
+
+```json
+{
+  "message": "Invalid month parameter. Expected YYYY-MM."
+}
+```
+
+404 month not found:
+
+```json
+{
+  "message": "Report not found for 2024-01"
+}
+```
+
+Required top-level fields:
+
+- `ok`
+- `monthKey`
+- `entityCode`
+- `status`
+- `blockedBy`
+- `provider`
+- `message`
+
+Optional top-level fields:
+
+- none
+
+Nullable fields:
+
+- `provider`
+
+Nullable field rules:
+
+- `provider` remains `null` until the actual LLM server/provider integration is selected and configured
+- `status=deferred` means this endpoint exists by contract but does not run model inference yet
+
 ## `GET /api/uploads`
 
 Purpose:

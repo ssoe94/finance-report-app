@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "monthKey": "2026-03",
+  "entityCode": "TOTAL",
+  "status": "deferred",
+  "blockedBy": "llm_server_not_configured",
+  "provider": null,
+  "message": "LLM executive summary generation is deferred until the dedicated LLM server is configured."
+}

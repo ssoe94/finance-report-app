@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "seed:reports": "tsx scripts/seed-reports.ts",
     "typecheck": "tsc --noEmit",
     "test:api-contracts": "tsx tests/api-contracts.spec.ts",
     "validate:api-examples": "tsx docs/api/examples/validate.ts"

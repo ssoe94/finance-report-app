@@ -1,6 +1,7 @@
-﻿"use client";
+"use client";
 
 import { startTransition, useState } from "react";
+import { Locale, pick } from "@/lib/i18n";
 
 type UploadResponse = {
   ok: boolean;
@@ -10,7 +11,7 @@ type UploadResponse = {
   message?: string;
 };
 
-export function UploadForm() {
+export function UploadForm({ locale }: { locale: Locale }) {
   const [result, setResult] = useState<UploadResponse | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -40,7 +41,12 @@ export function UploadForm() {
       setResult({
         ok: false,
         message:
-          error instanceof Error ? error.message : "Upload request failed."
+          error instanceof Error
+            ? error.message
+            : pick(locale, {
+                ko: "업로드 요청 실패",
+                zh: "上传请求失败"
+              })
       });
     } finally {
       setPending(false);
@@ -58,21 +64,41 @@ export function UploadForm() {
           required
         />
         <button className="button" type="submit" disabled={pending}>
-          {pending ? "Parsing workbook..." : "Upload and parse"}
+          {pending
+            ? pick(locale, {
+                ko: "파일 파싱 중...",
+                zh: "正在解析文件..."
+              })
+            : pick(locale, {
+                ko: "업로드 및 파싱",
+                zh: "上传并解析"
+              })}
         </button>
       </form>
 
       {result ? (
         <div className="upload-item">
-          <strong>{result.ok ? "Upload completed" : "Upload failed"}</strong>
+          <strong>
+            {result.ok
+              ? pick(locale, { ko: "업로드 완료", zh: "上传完成" })
+              : pick(locale, { ko: "업로드 실패", zh: "上传失败" })}
+          </strong>
           <div className="inline-meta">
             {result.ok ? (
               <>
                 <span className="badge badge-watch">
-                  workbook {result.workbookId}
+                  {pick(locale, { ko: "파일 ID", zh: "文件 ID" })} {result.workbookId}
                 </span>
-                <span>{result.monthCount} month facts</span>
-                <span>{result.warnings} warnings</span>
+                <span>
+                  {locale === "ko"
+                    ? `${result.monthCount}개 월 fact`
+                    : `${result.monthCount} 个月份 fact`}
+                </span>
+                <span>
+                  {locale === "ko"
+                    ? `${result.warnings}개 경고`
+                    : `${result.warnings} 条预警`}
+                </span>
               </>
             ) : (
               <span className="badge badge-high">{result.message}</span>

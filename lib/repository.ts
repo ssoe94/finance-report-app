@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import { getDb } from "./db";
 import { buildAlertsForFacts } from "./alerts";
+import { Locale, localizeAlertDescription } from "./i18n";
 import type {
   AlertResult,
   EntityCode,
@@ -13,6 +14,19 @@ import type {
 
 function createId(prefix: string) {
   return `${prefix}_${crypto.randomUUID()}`;
+}
+
+function translateAlertDescription(ruleCode: string, description: string) {
+  switch (ruleCode) {
+    case "op_margin_non_positive":
+      return "영업이익률이 0 이하로 떨어져 즉시 점검이 필요합니다。营业利润率降至 0 或以下，需要立即复盘。";
+    case "profit_down_while_sales_flat":
+      return "매출은 비슷한 수준인데 영업이익이 하락해 원가 구조 악화 가능성이 있습니다。销售额基本持平但营业利润下滑，提示成本结构可能恶化。";
+    case "fixed_cost_ratio_up":
+      return "고정비 부담이 전월 대비 상승했습니다。固定费用负担较上月上升。";
+    default:
+      return description;
+  }
 }
 
 type PersistArgs = {
@@ -51,10 +65,13 @@ export type CanonicalMonthlyFactRecord = {
 
 export type ReportSnapshotRecord = {
   id: string;
+  monthKey: string;
+  entityCode: EntityCode;
   reportType: "executive_summary" | "detailed_report";
   inputHash: string;
   generatedAt: string;
   markdownBody: string | null;
+  jsonPayload: string | null;
 };
 
 function upsertWorkbook(
@@ -432,14 +449,15 @@ export function getAvailableMonths() {
   }>;
 }
 
-export function getDashboardAlerts(limit = 5) {
+export function getDashboardAlerts(limit = 5, locale: Locale = "ko") {
   const db = getDb();
-  return db
+  const rows = db
     .prepare(
       `
       SELECT
         mf.month_key AS monthKey,
         ar.priority AS priority,
+        ar.rule_code AS ruleCode,
         ar.description AS description
       FROM alert_results ar
       JOIN monthly_facts mf ON mf.id = ar.month_fact_id
@@ -457,8 +475,15 @@ export function getDashboardAlerts(limit = 5) {
     .all(limit) as Array<{
     monthKey: string;
     priority: "high" | "medium" | "watch";
+    ruleCode: string;
     description: string;
   }>;
+
+  return rows.map((row) => ({
+    monthKey: row.monthKey,
+    priority: row.priority,
+    description: localizeAlertDescription(locale, row.ruleCode, row.description)
+  }));
 }
 
 export function getMonthlyFact(monthKey: string) {
@@ -536,9 +561,9 @@ export function getCanonicalMonthlyFact(
     .get(monthKey, entityCode) as CanonicalMonthlyFactRecord | undefined;
 }
 
-export function getMonthlyAlerts(monthKey: string) {
+export function getMonthlyAlerts(monthKey: string, locale: Locale = "ko") {
   const db = getDb();
-  return db
+  const rows = db
     .prepare(
       `
       SELECT ar.priority, ar.rule_code, ar.description, ar.actual_value, ar.baseline_value, ar.delta_value
@@ -561,30 +586,96 @@ export function getMonthlyAlerts(monthKey: string) {
     baseline_value: number | null;
     delta_value: number | null;
   }>;
+
+  return rows.map((row) => ({
+    ...row,
+    description: localizeAlertDescription(locale, row.rule_code, row.description)
+  }));
 }
 
 export function getLatestReportSnapshot(
   monthKey: string,
-  entityCode: EntityCode = "TOTAL"
+  entityCode: EntityCode = "TOTAL",
+  reportType?: ReportSnapshotRecord["reportType"]
 ) {
   const db = getDb();
-  return db
-    .prepare(
-      `
+  const query = reportType
+    ? `
       SELECT
         id,
+        month_key AS monthKey,
+        entity_code AS entityCode,
         report_type AS reportType,
         input_hash AS inputHash,
         generated_at AS generatedAt,
-        markdown_body AS markdownBody
+        markdown_body AS markdownBody,
+        json_payload AS jsonPayload
+      FROM report_snapshots
+      WHERE month_key = ?
+        AND entity_code = ?
+        AND report_type = ?
+      ORDER BY generated_at DESC
+      LIMIT 1
+    `
+    : `
+      SELECT
+        id,
+        month_key AS monthKey,
+        entity_code AS entityCode,
+        report_type AS reportType,
+        input_hash AS inputHash,
+        generated_at AS generatedAt,
+        markdown_body AS markdownBody,
+        json_payload AS jsonPayload
       FROM report_snapshots
       WHERE month_key = ?
         AND entity_code = ?
       ORDER BY generated_at DESC
       LIMIT 1
+    `;
+
+  const statement = db.prepare(query);
+  return (reportType
+    ? statement.get(monthKey, entityCode, reportType)
+    : statement.get(monthKey, entityCode)) as ReportSnapshotRecord | undefined;
+}
+
+export function createReportSnapshot(args: {
+  monthKey: string;
+  entityCode: EntityCode;
+  reportType: ReportSnapshotRecord["reportType"];
+  inputHash: string;
+  markdownBody: string | null;
+  jsonPayload: string | null;
+}) {
+  const db = getDb();
+  const id = createId("snapshot");
+  const generatedAt = new Date().toISOString();
+
+  db.prepare(
     `
+    INSERT INTO report_snapshots (
+      id, month_key, entity_code, report_type, input_hash, markdown_body, json_payload, generated_at
+    ) VALUES (
+      @id, @month_key, @entity_code, @report_type, @input_hash, @markdown_body, @json_payload, @generated_at
     )
-    .get(monthKey, entityCode) as ReportSnapshotRecord | undefined;
+  `
+  ).run({
+    id,
+    month_key: args.monthKey,
+    entity_code: args.entityCode,
+    report_type: args.reportType,
+    input_hash: args.inputHash,
+    markdown_body: args.markdownBody,
+    json_payload: args.jsonPayload,
+    generated_at: generatedAt
+  });
+
+  return getLatestReportSnapshot(
+    args.monthKey,
+    args.entityCode,
+    args.reportType
+  ) as ReportSnapshotRecord;
 }
 
 export function getMonthlyRawMetrics(

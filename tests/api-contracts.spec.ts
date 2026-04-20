@@ -4,6 +4,8 @@ import {
   assertCompareMetricPayload,
   assertMonthsApiResponse,
   assertNullableReportFieldsForContract,
+  assertReportGenerateLlmDeferredResponse,
+  assertReportGenerateApiResponse,
   assertReportApiResponse,
   assertUploadPostErrorResponse,
   assertUploadPostSuccessResponse,
@@ -12,6 +14,8 @@ import {
 import type {
   CompareApiResponse,
   MonthsApiResponse,
+  ReportGenerateLlmDeferredResponse,
+  ReportGenerateApiResponse,
   ReportApiResponse,
   UploadsApiResponse
 } from "../lib/contracts/api";
@@ -20,6 +24,8 @@ import {
   handleGetMonths,
   handleGetReportMonth,
   handleGetUploads,
+  handlePostGenerateLlmReport,
+  handlePostGenerateReport,
   handlePostUpload
 } from "../lib/services/api-handlers";
 
@@ -232,6 +238,55 @@ const uploadsFixture = {
   ]
 } satisfies UploadsApiResponse;
 
+const generateFixture = {
+  ok: true,
+  generated: true,
+  monthKey: "2026-03",
+  entityCode: "TOTAL",
+  reportSnapshot: {
+    id: "rpt_exec_202603_total",
+    reportType: "executive_summary",
+    inputHash: "abc123",
+    generatedAt: "2026-04-20T09:00:00.000Z",
+    markdownBody: "# 2026-03 Executive Summary"
+  },
+  executiveSummary: {
+    monthKey: "2026-03",
+    entityCode: "TOTAL",
+    oneLineSummary:
+      "2026-03 closed at RMB 5.06M revenue and RMB -0.16M operating profit (-3.24% margin); revenue recovered versus last month while profitability improved sequentially.",
+    kpiCallouts: [
+      {
+        label: "Revenue",
+        value: 5063538.63,
+        unit: "amount",
+        commentary: "Current month revenue with month-over-month change of RMB 1.21M."
+      }
+    ],
+    sections: [
+      {
+        title: "Key Changes",
+        points: ["Revenue changed RMB 1.21M month over month to RMB 5.06M."]
+      }
+    ],
+    actions: [
+      "Run a margin recovery review on the top variable and semi-fixed cost lines before the next month close."
+    ],
+    generatedAt: "2026-04-20T09:00:00.000Z"
+  }
+} satisfies ReportGenerateApiResponse;
+
+const generateLlmDeferredFixture = {
+  ok: false,
+  monthKey: "2026-03",
+  entityCode: "TOTAL",
+  status: "deferred",
+  blockedBy: "llm_server_not_configured",
+  provider: null,
+  message:
+    "LLM executive summary generation is deferred until the dedicated LLM server is configured."
+} satisfies ReportGenerateLlmDeferredResponse;
+
 async function main() {
   const reportSuccess = handleGetReportMonth("2026-03", {
     isValidMonthKey: () => true,
@@ -290,6 +345,50 @@ async function main() {
   });
   expect(compareMissing.status === 404, "Missing compare month should return 404.");
   assertApiErrorResponse(compareMissing.body);
+
+  const generateSuccess = handlePostGenerateReport("2026-03", {
+    isValidMonthKey: () => true,
+    generateExecutiveSummary: () => generateFixture
+  });
+  expect(generateSuccess.status === 200, "Generate success should return 200.");
+  assertReportGenerateApiResponse(generateSuccess.body);
+
+  const generateInvalid = handlePostGenerateReport("2026-13", {
+    isValidMonthKey: () => false,
+    generateExecutiveSummary: () => null
+  });
+  expect(generateInvalid.status === 400, "Invalid generate month should return 400.");
+  assertApiErrorResponse(generateInvalid.body);
+
+  const generateMissing = handlePostGenerateReport("2024-01", {
+    isValidMonthKey: () => true,
+    generateExecutiveSummary: () => null
+  });
+  expect(generateMissing.status === 404, "Missing generate month should return 404.");
+  assertApiErrorResponse(generateMissing.body);
+
+  const generateLlmDeferred = handlePostGenerateLlmReport("2026-03", {
+    isValidMonthKey: () => true,
+    getReportApiResponse: () => reportFixture
+  });
+  expect(generateLlmDeferred.status === 501, "Deferred LLM generate should return 501.");
+  assertReportGenerateLlmDeferredResponse(generateLlmDeferred.body);
+
+  const generateLlmInvalid = handlePostGenerateLlmReport("2026-13", {
+    isValidMonthKey: () => false,
+    getReportApiResponse: () => null
+  });
+  expect(generateLlmInvalid.status === 400, "Invalid LLM generate month should return 400.");
+  assertApiErrorResponse(generateLlmInvalid.body);
+
+  const generateLlmMissing = handlePostGenerateLlmReport("2024-01", {
+    isValidMonthKey: () => true,
+    getReportApiResponse: () => null
+  });
+  expect(generateLlmMissing.status === 404, "Missing LLM generate month should return 404.");
+  assertApiErrorResponse(generateLlmMissing.body);
+
+  assertReportGenerateLlmDeferredResponse(generateLlmDeferredFixture);
 
   const monthsSuccess = handleGetMonths({
     getMonthsApiResponse: () => monthsFixture

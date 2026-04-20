@@ -22,7 +22,8 @@ import type {
   ReportApiResponse,
   ReportBaseFactContract,
   ReportDeltaContract,
-  ReportFactContract
+  ReportFactContract,
+  ReportSnapshotContract
 } from "../contracts/api";
 import type { EntityCode, MonthlyRawMetric } from "../types";
 
@@ -110,6 +111,22 @@ function buildDelta(
 
 function indexRawMetricsByKey(metrics: MonthlyRawMetric[]) {
   return new Map(metrics.map((metric) => [metric.metricKey, metric]));
+}
+
+function toReportSnapshot(
+  snapshot: ReturnType<typeof getLatestReportSnapshot>
+): ReportSnapshotContract | null {
+  if (!snapshot) {
+    return null;
+  }
+
+  return {
+    id: snapshot.id,
+    reportType: snapshot.reportType,
+    inputHash: snapshot.inputHash,
+    generatedAt: snapshot.generatedAt,
+    markdownBody: snapshot.markdownBody
+  };
 }
 
 function buildRawMetricComparison(
@@ -210,7 +227,7 @@ export function getReportApiResponse(
       variableCostRatio: roundRatioDecimal(item.variableCostRatio),
       fixedCostRatio: roundRatioDecimal(item.fixedCostRatio)
     })),
-    reportSnapshot: getLatestReportSnapshot(monthKey, entityCode) ?? null
+    reportSnapshot: toReportSnapshot(getLatestReportSnapshot(monthKey, entityCode))
   };
 }
 

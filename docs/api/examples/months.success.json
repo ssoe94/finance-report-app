@@ -23,14 +23,6 @@
       "salesTotal": 6001026.96,
       "operatingProfit": -212465.44,
       "operatingMargin": -0.0354
-    },
-    {
-      "monthKey": "2025-12",
-      "available": true,
-      "hasAlert": false,
-      "salesTotal": 5141613,
-      "operatingProfit": 121060.35,
-      "operatingMargin": 0.0235
     }
   ]
 }

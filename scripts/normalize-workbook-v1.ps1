@@ -197,6 +197,76 @@ function Get-RowLabel {
     return ($parts -join " ").Trim()
 }
 
+function Normalize-RowLabel {
+    param([string]$RowLabel)
+
+    if ([string]::IsNullOrWhiteSpace($RowLabel)) {
+        return ""
+    }
+
+    $normalized = $RowLabel.Trim()
+    $normalized = $normalized -replace "[\s,\uFF0C/\uFF08\uFF09()]", ""
+    return $normalized
+}
+
+function Get-MetricInfoByLabel {
+    param(
+        [string]$RowLabel,
+        [int]$RowNumber
+    )
+
+    $normalized = Normalize-RowLabel -RowLabel $RowLabel
+    if ([string]::IsNullOrWhiteSpace($normalized)) {
+        return $null
+    }
+
+    switch -regex ($normalized) {
+        "^\u9500\u552e\u603b\u989d$" { return @{ key = "sales_total"; tag = "unknown" } }
+        "^\u9500\u552e\u6bdb\u5229$" { return @{ key = "gross_profit_total"; tag = "unknown" } }
+        "^\u5236\u9020\u6210\u672c$" { return @{ key = "manufacturing_cost"; tag = "variable" } }
+        "^\u6750\u6599\u8d39$" { return @{ key = "material_cost"; tag = "variable" } }
+        "^\u539f\u6750\u6599\u8d39$" { return @{ key = "raw_material_cost"; tag = "variable" } }
+        "^\u526f\u6750\u6599\u8d39$" { return @{ key = "sub_material_cost"; tag = "variable" } }
+        "^\u534a\u6210\u54c1$" { return @{ key = "semi_finished_goods"; tag = "variable" } }
+        "^\u4eba\u5de5\u8d39$" { return @{ key = "labor_cost"; tag = "semi_fixed" } }
+        "^\u6b63\u5f0f\u5458\u5de5$" { return @{ key = "regular_employee_cost"; tag = "core_fixed" } }
+        "^\u5c0f\u65f6\u5de5$" { return @{ key = "hourly_labor_cost"; tag = "variable" } }
+        "^\u5236\u9020\u8d39\u7528$" { return @{ key = "manufacturing_overhead"; tag = "semi_fixed" } }
+        "^\u4fee\u7406\u6d88\u8017\u8d39\u7528$" { return @{ key = "repair_consumables"; tag = "semi_fixed" } }
+        "^\u6298\u65e7\u8d39$" { return @{ key = "depreciation"; tag = "core_fixed" } }
+        "^\u5916\u90e8\u52a0\u5de5\u8d39$" { return @{ key = "outsourced_processing_fee"; tag = "variable" } }
+        "^\u7535\u8d39$" { return @{ key = "electricity_cost"; tag = "variable" } }
+        "^\u793e\u4f1a\u4fdd\u9669\u8d39$" { return @{ key = "social_insurance"; tag = "core_fixed" } }
+        "^\u79df\u8d41\u8d39$" { return @{ key = "rent"; tag = "core_fixed" } }
+        "^\u9500\u552e\u8d39\u7528$" { return @{ key = "selling_expense"; tag = "semi_fixed" } }
+        "^\u7ba1\u7406\u8d22\u52a1\u8d39\u7528$" { return @{ key = "admin_finance_expense"; tag = "semi_fixed" } }
+        "^\u5de5\u8d44$" { return @{ key = "salary"; tag = "semi_fixed" } }
+        "^\u529e\u516c\u8d39$" { return @{ key = "office_expense"; tag = "semi_fixed" } }
+        "^\u4e1a\u52a1\u62db\u5f85\u8d39$" { return @{ key = "entertainment_expense"; tag = "semi_fixed" } }
+        "^\u8f66\u8d39$" { return @{ key = "vehicle_expense"; tag = "semi_fixed" } }
+        "^\u94f6\u884c\u5229\u606f\u7b49$" { return @{ key = "bank_interest"; tag = "semi_fixed" } }
+        "^\u9500\u552e\u5229\u6da6$" { return @{ key = "sales_profit"; tag = "unknown" } }
+        "^\u5176\u4ed6\u4e1a\u52a1\u6536\u5165\u8425\u4e1a\u5916\u6536\u5165$" { return @{ key = "other_income"; tag = "discretionary" } }
+        "^\u5176\u4ed6\u4e1a\u52a1\u652f\u51fa\u8425\u4e1a\u5916\u652f\u51fa$" { return @{ key = "other_expense"; tag = "discretionary" } }
+        "^\u5229\u6da6\u603b\u989d$" { return @{ key = "profit_before_tax"; tag = "unknown" } }
+        "^\u798f\u5229\u8d39$" {
+            if ($RowNumber -le 33) {
+                return @{ key = "plant_welfare"; tag = "core_fixed" }
+            }
+
+            return @{ key = "welfare"; tag = "semi_fixed" }
+        }
+        "^\u5176\u4ed6$" {
+            if ($RowNumber -le 34) {
+                return @{ key = "other_mfg"; tag = "semi_fixed" }
+            }
+
+            return @{ key = "other_sga"; tag = "semi_fixed" }
+        }
+        default { return $null }
+    }
+}
+
 function Get-MetricKeyByRow {
     param([int]$RowNumber)
 
@@ -228,7 +298,7 @@ function Get-MetricKeyByRow {
         40 { return @{ key = "vehicle_expense"; tag = "semi_fixed" } }
         41 { return @{ key = "bank_interest"; tag = "semi_fixed" } }
         42 { return @{ key = "other_sga"; tag = "semi_fixed" } }
-        43 { return @{ key = "operating_profit"; tag = "unknown" } }
+        43 { return @{ key = "sales_profit"; tag = "unknown" } }
         44 { return @{ key = "other_income"; tag = "discretionary" } }
         45 { return @{ key = "other_expense"; tag = "discretionary" } }
         46 { return @{ key = "profit_before_tax"; tag = "unknown" } }
@@ -321,17 +391,21 @@ function Build-MonthFacts {
         $metricValues = @{}
         $rawMetrics = New-Object System.Collections.Generic.List[object]
 
-        foreach ($rowNumber in 6..46) {
+        foreach ($rowNumber in ($RowMap.Keys | Where-Object { $_ -ge 6 } | Sort-Object)) {
             if (-not $RowMap.ContainsKey($rowNumber)) {
                 continue
             }
 
-            $metricInfo = Get-MetricKeyByRow -RowNumber $rowNumber
+            $rowValues = $RowMap[$rowNumber]
+            $rowLabel = Get-RowLabel -RowValues $rowValues
+            $metricInfo = Get-MetricInfoByLabel -RowLabel $rowLabel -RowNumber $rowNumber
+            if (-not $metricInfo) {
+                $metricInfo = Get-MetricKeyByRow -RowNumber $rowNumber
+            }
             if (-not $metricInfo) {
                 continue
             }
 
-            $rowValues = $RowMap[$rowNumber]
             $amount = $null
             $ratio = $null
 
@@ -346,12 +420,12 @@ function Build-MonthFacts {
             }
 
             $metricValues[$metricInfo.key] = $amount
-            $rawMetrics.Add((New-RawMetric -MetricKey $metricInfo.key -SourceLabel (Get-RowLabel -RowValues $rowValues) -AmountValue $amount -RatioValue $ratio -TagClass $metricInfo.tag))
+            $rawMetrics.Add((New-RawMetric -MetricKey $metricInfo.key -SourceLabel $rowLabel -AmountValue $amount -RatioValue $ratio -TagClass $metricInfo.tag))
         }
 
         $sales = $metricValues["sales_total"]
         $grossProfit = $metricValues["gross_profit_total"]
-        $operatingProfit = $metricValues["operating_profit"]
+        $operatingProfit = $metricValues["profit_before_tax"]
 
         $variableCost = Sum-Values @(
             $metricValues["raw_material_cost"],
@@ -366,6 +440,7 @@ function Build-MonthFacts {
             $metricValues["regular_employee_cost"],
             $metricValues["depreciation"],
             $metricValues["social_insurance"],
+            $metricValues["plant_welfare"],
             $metricValues["rent"]
         )
 
@@ -530,7 +605,7 @@ try {
             sourceFileName = [System.IO.Path]::GetFileName($WorkbookPath)
             snapshotYear = $snapshot.Year
             snapshotMonth = $snapshot.Month
-            parserVersion = "powershell-v0.2"
+            parserVersion = "powershell-v0.3"
             status = $status
         }
         monthFacts = $result.Facts
