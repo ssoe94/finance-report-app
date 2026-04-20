@@ -1,7 +1,11 @@
 node_modules
 .next
+.next-build
+.next-dev
 .env
 *.log
+*.swp
+.DS_Store
 dist
 tsconfig.tsbuildinfo
 .codex-runtime

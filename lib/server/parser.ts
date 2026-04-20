@@ -1,13 +1,10 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
 import { persistParserOutput } from "../repository";
-import type { ParserOutput } from "../types";
+import { parseWorkbookFromPath } from "./xlsx-parser";
 
-const execFileAsync = promisify(execFile);
-const PARSER_VERSION = "powershell-v0.3";
+const PARSER_VERSION = "xlsx-v0.1";
 
 function ensureUploadDirectory() {
   const uploadsDir = path.join(process.cwd(), "storage", "uploads");
@@ -30,33 +27,13 @@ export async function saveUploadedWorkbook(file: File) {
   return persistWorkbookBuffer(buffer, file.name);
 }
 
-export async function parseWorkbookWithPowerShell(filePath: string) {
-  const scriptPath = path.join(
-    process.cwd(),
-    "scripts",
-    "normalize-workbook-v1.ps1"
-  );
-
-  const { stdout, stderr } = await execFileAsync("powershell.exe", [
-    "-NoProfile",
-    "-ExecutionPolicy",
-    "Bypass",
-    "-File",
-    scriptPath,
-    "-WorkbookPath",
-    filePath
-  ]);
-
-  if (stderr && stderr.trim().length > 0) {
-    throw new Error(stderr.trim());
-  }
-
-  return JSON.parse(stdout) as ParserOutput;
+export async function parseWorkbook(filePath: string) {
+  return parseWorkbookFromPath(filePath);
 }
 
 export async function ingestUploadedWorkbook(file: File) {
   const saved = await saveUploadedWorkbook(file);
-  const parsed = await parseWorkbookWithPowerShell(saved.filePath);
+  const parsed = await parseWorkbook(saved.filePath);
 
   const workbookId = persistParserOutput({
     fileHash: saved.fileHash,
@@ -81,7 +58,7 @@ export async function ingestWorkbookFromPath(
 ) {
   const buffer = await fs.promises.readFile(sourcePath);
   const saved = await persistWorkbookBuffer(buffer, sourceFileName);
-  const parsed = await parseWorkbookWithPowerShell(saved.filePath);
+  const parsed = await parseWorkbook(saved.filePath);
 
   const workbookId = persistParserOutput({
     fileHash: saved.fileHash,

@@ -22,6 +22,7 @@ type ExecutiveSummaryViewProps = {
 };
 
 type MonthListItem = ReturnType<typeof getAvailableMonths>[number];
+type MonthlyFactRecord = NonNullable<ReturnType<typeof getMonthlyFact>>;
 
 type SparkPoint = {
   height: number;
@@ -187,6 +188,98 @@ function buildTimelineItems(locale: Locale, months: MonthListItem[]): TimelineIt
   });
 }
 
+function averageNullable(values: Array<number | null | undefined>) {
+  const validValues = values.filter((value): value is number => value !== null && value !== undefined);
+  if (validValues.length === 0) {
+    return null;
+  }
+
+  return validValues.reduce((sum, value) => sum + value, 0) / validValues.length;
+}
+
+function getSignedCurrencyDeltaText(value: number | null, locale: Locale) {
+  if (value === null || Number.isNaN(value)) {
+    return "-";
+  }
+
+  if (value === 0) {
+    return formatCurrencyCompact(0, locale).replace(/\s?RMB$/, "");
+  }
+
+  const prefix = value > 0 ? "+" : "";
+  return `${prefix}${formatCurrencyCompact(value, locale).replace(/\s?RMB$/, "")}`;
+}
+
+function getSignedPercentPointText(value: number | null) {
+  if (value === null || Number.isNaN(value)) {
+    return "-";
+  }
+
+  const percentPoint = value * 100;
+  const prefix = percentPoint > 0 ? "+" : "";
+  return `${prefix}${percentPoint.toFixed(1)}%p`;
+}
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function getKpiTone(
+  delta: number | null,
+  average: number | null,
+  isRate: boolean,
+  inverted: boolean
+): "critical" | "watch" | "positive" | "neutral" {
+  if (delta === null || average === null || Number.isNaN(delta)) {
+    return "neutral";
+  }
+
+  const effectiveDelta = inverted ? -delta : delta;
+  const threshold = isRate
+    ? 0.01
+    : Math.max(Math.abs(average) * 0.04, 50000);
+
+  if (effectiveDelta > threshold) {
+    return "positive";
+  }
+
+  if (effectiveDelta < -threshold) {
+    return "critical";
+  }
+
+  return "watch";
+}
+
+function getKpiToneLabel(
+  locale: Locale,
+  tone: "critical" | "watch" | "positive" | "neutral"
+) {
+  switch (tone) {
+    case "positive":
+      return pick(locale, { ko: "평균 대비 우수", zh: "优于平均" });
+    case "critical":
+      return pick(locale, { ko: "평균 대비 열위", zh: "劣于平均" });
+    case "watch":
+      return pick(locale, { ko: "평균 부근", zh: "接近均值" });
+    default:
+      return pick(locale, { ko: "기준 확인", zh: "检查基准" });
+  }
+}
+
+function getComparisonPosition(
+  delta: number | null,
+  average: number | null,
+  isRate: boolean
+) {
+  if (delta === null || average === null) {
+    return 50;
+  }
+
+  const range = isRate ? 0.08 : Math.max(Math.abs(average) * 0.55, 200000);
+  const normalized = clamp(delta / range, -1, 1);
+  return 50 + normalized * 34;
+}
+
 export async function ExecutiveSummaryView({
   month
 }: ExecutiveSummaryViewProps) {
@@ -205,6 +298,86 @@ export async function ExecutiveSummaryView({
 
   const summary = generatedSummary.executiveSummary;
   const localeTag = locale === "ko" ? "ko-KR" : "zh-CN";
+  const selectedMonthIndex = months.findIndex((item) => item.monthKey === month);
+  const comparisonWindow = (
+    selectedMonthIndex >= 0 ? months.slice(selectedMonthIndex, selectedMonthIndex + 12) : months.slice(0, 12)
+  )
+    .map((item) => getMonthlyFact(item.monthKey))
+    .filter((item): item is MonthlyFactRecord => item !== undefined);
+  const comparisonLabel = pick(locale, {
+    ko: `최근 ${comparisonWindow.length}개월 평균`,
+    zh: `最近 ${comparisonWindow.length} 个月平均`
+  });
+  const kpiCards = [
+    {
+      label: pick(locale, { ko: "매출", zh: "销售额" }),
+      value: formatCurrencyCompact(fact.sales_total, locale),
+      averageValue: averageNullable(comparisonWindow.map((item) => item.sales_total)),
+      currentValue: fact.sales_total,
+      isRate: false,
+      inverted: false
+    },
+    {
+      label: pick(locale, { ko: "영업이익", zh: "营业利润" }),
+      value: formatCurrencyCompact(fact.operating_profit, locale),
+      averageValue: averageNullable(comparisonWindow.map((item) => item.operating_profit)),
+      currentValue: fact.operating_profit,
+      isRate: false,
+      inverted: false
+    },
+    {
+      label: pick(locale, { ko: "영업이익률", zh: "营业利润率" }),
+      value: formatPercent(fact.operating_margin),
+      averageValue: averageNullable(comparisonWindow.map((item) => item.operating_margin)),
+      currentValue: fact.operating_margin,
+      isRate: true,
+      inverted: false
+    },
+    {
+      label: pick(locale, { ko: "변동비율", zh: "变动成本率" }),
+      value: formatPercent(fact.variable_cost_ratio),
+      averageValue: averageNullable(comparisonWindow.map((item) => item.variable_cost_ratio)),
+      currentValue: fact.variable_cost_ratio,
+      isRate: true,
+      inverted: true
+    },
+    {
+      label: pick(locale, { ko: "고정비 부담", zh: "固定成本负担" }),
+      value: formatPercent(fact.fixed_cost_ratio),
+      averageValue: averageNullable(comparisonWindow.map((item) => item.fixed_cost_ratio)),
+      currentValue: fact.fixed_cost_ratio,
+      isRate: true,
+      inverted: true
+    }
+  ].map((card) => {
+    const delta =
+      card.averageValue !== null && card.currentValue !== null
+        ? card.currentValue - card.averageValue
+        : null;
+    const tone = getKpiTone(delta, card.averageValue, card.isRate, card.inverted);
+    const currentPosition = getComparisonPosition(delta, card.averageValue, card.isRate);
+
+    return {
+      ...card,
+      tone,
+      toneLabel: getKpiToneLabel(locale, tone),
+      averageDisplay: card.isRate
+        ? formatPercent(card.averageValue)
+        : formatCurrencyCompact(card.averageValue, locale).replace(/\s?RMB$/, ""),
+      deltaDisplay: card.isRate
+        ? getSignedPercentPointText(delta)
+        : getSignedCurrencyDeltaText(delta, locale),
+      currentPosition,
+      comparisonText: pick(locale, {
+        ko: `${comparisonLabel} ${
+          card.isRate ? formatPercent(card.averageValue) : formatCurrencyCompact(card.averageValue, locale)
+        }`,
+        zh: `${comparisonLabel} ${
+          card.isRate ? formatPercent(card.averageValue) : formatCurrencyCompact(card.averageValue, locale)
+        }`
+      })
+    };
+  });
 
   return (
     <main className="page-grid">
@@ -348,45 +521,55 @@ export async function ExecutiveSummaryView({
         <div className="section-header">
           <div>
             <h2>{pick(locale, { ko: "핵심 KPI", zh: "核心 KPI" })}</h2>
-            <p className="section-copy">
-              {pick(locale, {
-                ko: "경영진이 먼저 봐야 할 숫자만 한 번에 정리했습니다.",
-                zh: "把管理层最需要先看的数字集中在一处。"
-              })}
-            </p>
           </div>
         </div>
         <div className="kpi-grid">
-          <div className="stat-card">
-            <div className="stat-label">{pick(locale, { ko: "매출", zh: "销售额" })}</div>
-            <div className="stat-value">{formatCurrencyCompact(fact.sales_total, locale)}</div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">
-              {pick(locale, { ko: "영업이익", zh: "营业利润" })}
+          {kpiCards.map((card) => (
+            <div key={card.label} className={`stat-card stat-card-kpi tone-${card.tone}`}>
+              <div className="stat-card-orb" aria-hidden="true" />
+              <div className="stat-card-head">
+                <div className="stat-label">{card.label}</div>
+                <div className={`stat-trend-inline stat-trend-inline-${card.tone}`}>
+                  {card.toneLabel}
+                </div>
+              </div>
+              <div className="stat-value">{card.value}</div>
+              <div className="stat-subcopy">{card.comparisonText}</div>
+              <div className="stat-compare-shell">
+                <div className="stat-compare-meta">
+                  <div className="stat-compare-cell">
+                    <span className="stat-compare-caption">
+                      {pick(locale, { ko: "12M 평균", zh: "12M 平均" })}
+                    </span>
+                    <strong>{card.averageDisplay}</strong>
+                  </div>
+                  <div className="stat-compare-cell stat-compare-cell-delta">
+                    <span className="stat-compare-caption">
+                      {pick(locale, { ko: "차이", zh: "差值" })}
+                    </span>
+                    <strong className={`stat-compare-delta stat-compare-delta-${card.tone}`}>
+                      {card.deltaDisplay}
+                    </strong>
+                  </div>
+                </div>
+                <div className="stat-compare-scale" aria-hidden="true">
+                  <div className="stat-compare-track" />
+                  <div
+                    className={`stat-compare-band stat-compare-band-${card.tone}`}
+                    style={{
+                      left: `${Math.min(50, card.currentPosition)}%`,
+                      width: `${Math.abs(card.currentPosition - 50)}%`
+                    }}
+                  />
+                  <span className="stat-compare-marker stat-compare-marker-average" style={{ left: "50%" }} />
+                  <span
+                    className={`stat-compare-marker stat-compare-marker-current stat-compare-marker-current-${card.tone}`}
+                    style={{ left: `${card.currentPosition}%` }}
+                  />
+                </div>
+              </div>
             </div>
-            <div className="stat-value">
-              {formatCurrencyCompact(fact.operating_profit, locale)}
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">
-              {pick(locale, { ko: "영업이익률", zh: "营业利润率" })}
-            </div>
-            <div className="stat-value">{formatPercent(fact.operating_margin)}</div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">
-              {pick(locale, { ko: "변동비율", zh: "变动成本率" })}
-            </div>
-            <div className="stat-value">{formatPercent(fact.variable_cost_ratio)}</div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-label">
-              {pick(locale, { ko: "고정비 부담", zh: "固定成本负担" })}
-            </div>
-            <div className="stat-value">{formatPercent(fact.fixed_cost_ratio)}</div>
-          </div>
+          ))}
         </div>
       </section>
 

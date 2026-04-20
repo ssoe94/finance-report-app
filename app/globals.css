@@ -303,6 +303,11 @@ textarea {
   padding: 16px;
 }
 
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
 .summary-label,
 .stat-label {
   margin-bottom: 8px;
@@ -341,6 +346,242 @@ textarea {
   margin-top: 10px;
   color: var(--muted);
   font-size: 12px;
+}
+
+.stat-subcopy {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.stat-card-kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 200px;
+  padding: 14px 16px 8px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.09), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018));
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 22px 48px rgba(0, 0, 0, 0.18);
+}
+
+.stat-card-kpi::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 45%);
+}
+
+.stat-card-orb {
+  position: absolute;
+  top: -22px;
+  right: -16px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  opacity: 0.34;
+  filter: blur(18px);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0));
+}
+
+.stat-card-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stat-trend-inline {
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.stat-trend-inline-positive {
+  color: #87efaa;
+}
+
+.stat-trend-inline-watch {
+  color: #ffd07f;
+}
+
+.stat-trend-inline-critical {
+  color: #ff8b9a;
+}
+
+.stat-trend-inline-neutral {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.stat-card-kpi .stat-label,
+.stat-card-kpi .stat-value,
+.stat-card-kpi .stat-subcopy {
+  position: relative;
+  z-index: 1;
+}
+
+.stat-card-kpi .stat-label {
+  margin-bottom: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.stat-card-kpi .stat-value {
+  max-width: 86%;
+  font-size: clamp(24px, 2.2vw, 35px);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  margin-top: 10px;
+}
+
+.stat-card-kpi .stat-subcopy {
+  max-width: 92%;
+  margin-top: 8px;
+}
+
+.stat-compare-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.stat-compare-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat-compare-cell {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.stat-compare-cell strong {
+  font-family: var(--font-mono), monospace;
+  font-size: 16px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.stat-compare-cell-delta {
+  justify-items: end;
+  text-align: right;
+}
+
+.stat-compare-caption {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stat-compare-delta-positive {
+  color: #87efaa;
+}
+
+.stat-compare-delta-watch {
+  color: #ffd07f;
+}
+
+.stat-compare-delta-critical {
+  color: #ff8b9a;
+}
+
+.stat-compare-delta-neutral {
+  color: #f2f2f2;
+}
+
+.stat-compare-scale {
+  position: relative;
+  height: 18px;
+}
+
+.stat-compare-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 8px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+}
+
+.stat-compare-band {
+  position: absolute;
+  top: 50%;
+  height: 8px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  opacity: 0.95;
+}
+
+.stat-compare-band-positive {
+  background: linear-gradient(90deg, rgba(55, 197, 116, 0.12), rgba(55, 197, 116, 0.7));
+}
+
+.stat-compare-band-watch {
+  background: linear-gradient(90deg, rgba(239, 176, 66, 0.12), rgba(239, 176, 66, 0.72));
+}
+
+.stat-compare-band-critical {
+  background: linear-gradient(90deg, rgba(255, 103, 122, 0.12), rgba(255, 103, 122, 0.76));
+}
+
+.stat-compare-band-neutral {
+  background: linear-gradient(90deg, rgba(194, 199, 208, 0.14), rgba(194, 199, 208, 0.62));
+}
+
+.stat-compare-marker {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.stat-compare-marker-average {
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: #121212;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06);
+}
+
+.stat-compare-marker-current {
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.04);
+}
+
+.stat-compare-marker-current-positive {
+  background: #37c574;
+}
+
+.stat-compare-marker-current-watch {
+  background: #efb042;
+}
+
+.stat-compare-marker-current-critical {
+  background: #ff677a;
+}
+
+.stat-compare-marker-current-neutral {
+  background: #c2c7d0;
 }
 
 .section-header {
