@@ -24,12 +24,27 @@ Overall conclusion:
 - several rows shift between 2024 and later files
 - some labels appear more than once and therefore require positional
   disambiguation
+- customer/entity sheets are present and must be parsed, not ignored
 
 Resulting parser policy:
 
 - primary mapping = label-first
 - fallback mapping = row-number
 - duplicate labels = text + positional context
+- sheet mapping = parse all supported total/customer sheets
+
+## Sheet Audit
+
+Observed supported sheets:
+
+- `损益分析(月）`: total company view
+- `损益分析(MNT)`: LGE monitor
+- `损益分析（洗王）`: LGE washing machine
+- `损益分析（化学）`: LG Energy Solution
+- `损益分析（汇通）`: 汇通
+
+`损益报告_202412.xlsx` does not include `损益分析（汇通）`.
+The parser should therefore skip `HT` for that workbook without failing.
 
 ## Stable Labels
 
@@ -135,6 +150,28 @@ Reason:
 - the executive summary and KPI layer should use the broader total-profit basis
   selected by the business
 - preserving both values keeps future reconciliation possible
+
+## Cost Classification Decision
+
+The current parser implements the following management classification:
+
+- `小时工` is fixed manufacturing labor
+- `外部加工费` is fixed manufacturing cost
+- `修理消耗费用` is split at `100,000 RMB`
+  - fixed/semi-fixed portion: first `100,000 RMB`
+  - variable portion: excess above `100,000 RMB`
+- `电费` is split by period
+  - through `2025-12`: first `128,000 RMB` fixed/semi-fixed
+  - from `2026-01`: first `80,000 RMB` fixed/semi-fixed
+  - excess above threshold: variable
+- SG&A rows are fixed cost for V1 analysis
+
+The parser also adds `inventory_tax_adjustment`:
+
+`产品销售成本（自产） - known production cost components`
+
+This residual represents inventory usage and business tax adjustment when the
+workbook does not provide them as separate explicit rows.
 
 ## Source Rows Not Promoted To Top-Level Facts
 

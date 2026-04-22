@@ -1,10 +1,18 @@
 ﻿import type { AlertResult, MonthlyFact } from "./types";
 
 export function buildAlertsForFacts(facts: MonthlyFact[]): AlertResult[] {
-  const sorted = [...facts].sort((a, b) => a.monthKey.localeCompare(b.monthKey));
+  const sorted = [...facts].sort((a, b) => {
+    const entityOrder = a.entityCode.localeCompare(b.entityCode);
+    if (entityOrder !== 0) {
+      return entityOrder;
+    }
+
+    return a.monthKey.localeCompare(b.monthKey);
+  });
 
   return sorted.flatMap((fact, index) => {
-    const previous = sorted[index - 1];
+    const previous =
+      sorted[index - 1]?.entityCode === fact.entityCode ? sorted[index - 1] : undefined;
     const alerts: AlertResult[] = [];
 
     if (fact.operatingMargin !== null && fact.operatingMargin <= 0) {

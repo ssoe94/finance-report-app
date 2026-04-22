@@ -194,3 +194,68 @@
 2. ...
 3. ...
 ```
+
+## 8. 2026-04-22 Report Layout Update
+
+The executive report must now combine the company-level view and the
+customer-level view in the same one-page summary.
+
+### Required Analysis Order
+
+1. Overall executive judgment
+2. Report list / month selector
+3. Customer-level P&L analysis
+4. Finance-team account review highlights
+5. Core KPI cards
+6. Management interpretation and actions
+7. Similar revenue month comparison
+8. Generated executive summary and supporting risk signals
+
+### Customer-Level P&L
+
+Customer/entity rows must include:
+
+- customer label and entity code
+- sales amount
+- operating profit
+- operating margin
+- contribution to total sales
+- status label: loss / watch / healthy / needs review
+
+The customer analysis must answer:
+
+- Which customer is driving sales?
+- Which customer is diluting margin?
+- Which customer needs cost-account review before management action?
+
+### Finance-Team Account Review Highlights
+
+The report must highlight raw accounts that require finance-team review.
+
+Minimum account groups:
+
+- own-product sales cost
+- outsourced-product sales cost
+- material cost and sub material cost
+- semi-finished goods
+- repair/supply variable portion
+- electricity variable portion
+- inventory and business-tax adjustment
+- sales expense
+- admin/finance expense
+- other operating income and expense
+
+Each highlighted account must show:
+
+- entity/customer
+- account name
+- current amount
+- amount as a percentage of sales
+- month-over-month amount delta when available
+- reason for finance review
+
+### Style Rule
+
+The executive layer should remain short and decisive. Detailed account review
+copy should be practical and audit-oriented so the finance team can use the same
+screen for follow-up.

@@ -116,3 +116,26 @@ Do not let the application feel like a music or media product.
 - show clear empty states when no months are available
 - keep loading states explicit on upload and report generation actions
 - do not expose raw parser jargon to executives on the primary report screen
+
+## 2026-04-22 Executive Summary Layout Update
+
+The primary report screen is a single executive summary, not separate dashboard /
+report / compare experiences.
+
+Required one-page blocks:
+
+- overall monthly judgment
+- horizontally scrollable report list
+- customer-level P&L analysis
+- finance-team account review highlights
+- core KPI cards
+- concise management interpretation
+- similar revenue month comparison
+- generated summary / cached report status
+
+Customer-level P&L should show total-sales contribution and operating margin
+together so executives can see whether a customer is growing profitably.
+
+Finance-team account highlights should use a list layout rather than dense cards.
+Each row should explain why the account needs review, with current amount, sales
+ratio, and month-over-month delta.

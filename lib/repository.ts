@@ -294,7 +294,7 @@ function replaceAlerts(db: DatabaseSync, alerts: AlertResult[]) {
   }
 }
 
-function getAllAvailableTotalFacts(db: DatabaseSync): MonthlyFact[] {
+function getAllAvailableFacts(db: DatabaseSync): MonthlyFact[] {
   const rows = db
     .prepare(
       `
@@ -316,8 +316,8 @@ function getAllAvailableTotalFacts(db: DatabaseSync): MonthlyFact[] {
         bep_sales AS bepSales,
         safety_margin AS safetyMargin
       FROM monthly_facts
-      WHERE entity_code = 'TOTAL' AND is_available = 1
-      ORDER BY month_key ASC
+      WHERE is_available = 1
+      ORDER BY entity_code ASC, month_key ASC
     `
     )
     .all() as Array<{
@@ -367,7 +367,11 @@ function refreshSimilarMonthMatches(
   for (const target of candidates) {
     const targetSales = target.salesTotal as number;
     const matches = candidates
-      .filter((candidate) => candidate.monthKey !== target.monthKey)
+      .filter(
+        (candidate) =>
+          candidate.entityCode === target.entityCode &&
+          candidate.monthKey !== target.monthKey
+      )
       .map((candidate) => {
         const candidateSales = candidate.salesTotal as number;
         const salesGapAbs = Math.abs(candidateSales - targetSales);
@@ -413,12 +417,11 @@ export function persistParserOutput(args: PersistArgs) {
   insertValidations(db, workbookId, args.parsed.validation);
   clearWorkbookFacts(db, workbookId);
 
-  const facts = args.parsed.monthFacts.filter((fact) => fact.entityCode === "TOTAL");
-  for (const fact of facts) {
+  for (const fact of args.parsed.monthFacts) {
     upsertMonthlyFact(db, workbookId, fact);
   }
 
-  const allFacts = getAllAvailableTotalFacts(db);
+  const allFacts = getAllAvailableFacts(db);
   refreshSimilarMonthMatches(db, allFacts);
   replaceAlerts(db, buildAlertsForFacts(allFacts));
   return workbookId;
@@ -701,6 +704,100 @@ export function getMonthlyRawMetrics(
     `
     )
     .all(monthKey, entityCode) as MonthlyRawMetric[];
+}
+
+export type MonthlyFactByEntityRecord = CanonicalMonthlyFactRecord;
+
+export type MonthlyRawMetricByEntityRecord = MonthlyRawMetric & {
+  monthKey: string;
+  entityCode: EntityCode;
+  salesTotal: number | null;
+};
+
+export function getMonthlyFactsByEntity(monthKey: string): MonthlyFactByEntityRecord[] {
+  const db = getDb();
+  return db
+    .prepare(
+      `
+      SELECT
+        mf.month_key AS monthKey,
+        mf.entity_code AS entityCode,
+        mf.sales_total AS salesTotal,
+        mf.gross_profit AS grossProfit,
+        mf.variable_cost AS variableCost,
+        mf.fixed_cost AS fixedCost,
+        mf.semi_fixed_cost AS semiFixedCost,
+        mf.discretionary_cost AS discretionaryCost,
+        mf.contribution_margin AS contributionMargin,
+        mf.contribution_margin_ratio AS contributionMarginRatio,
+        mf.operating_profit AS operatingProfit,
+        mf.operating_margin AS operatingMargin,
+        mf.variable_cost_ratio AS variableCostRatio,
+        mf.fixed_cost_ratio AS fixedCostRatio,
+        mf.bep_sales AS bepSales,
+        mf.safety_margin AS safetyMargin,
+        mf.is_available AS isAvailable,
+        mf.workbook_id AS workbookId,
+        sw.source_file_name AS sourceFileName,
+        sw.snapshot_year AS snapshotYear,
+        sw.snapshot_month AS snapshotMonth,
+        sw.parser_version AS parserVersion,
+        sw.status AS status
+      FROM monthly_facts mf
+      JOIN source_workbooks sw ON sw.id = mf.workbook_id
+      WHERE mf.month_key = ?
+        AND mf.is_available = 1
+      ORDER BY
+        CASE mf.entity_code
+          WHEN 'TOTAL' THEN 0
+          WHEN 'MNT' THEN 1
+          WHEN 'NT' THEN 2
+          WHEN 'ES' THEN 3
+          WHEN 'HT' THEN 4
+          WHEN 'PN' THEN 5
+          ELSE 9
+        END,
+        mf.sales_total DESC
+    `
+    )
+    .all(monthKey) as unknown as MonthlyFactByEntityRecord[];
+}
+
+export function getMonthlyRawMetricsByEntity(
+  monthKey: string
+): MonthlyRawMetricByEntityRecord[] {
+  const db = getDb();
+  return db
+    .prepare(
+      `
+      SELECT
+        mf.month_key AS monthKey,
+        mf.entity_code AS entityCode,
+        mf.sales_total AS salesTotal,
+        mrm.metric_key AS metricKey,
+        mrm.source_label AS sourceLabel,
+        mrm.amount_value AS amountValue,
+        mrm.ratio_value AS ratioValue,
+        mrm.tag_class AS tagClass
+      FROM monthly_raw_metrics mrm
+      JOIN monthly_facts mf ON mf.id = mrm.month_fact_id
+      WHERE mf.month_key = ?
+        AND mf.is_available = 1
+      ORDER BY
+        CASE mf.entity_code
+          WHEN 'TOTAL' THEN 0
+          WHEN 'MNT' THEN 1
+          WHEN 'NT' THEN 2
+          WHEN 'ES' THEN 3
+          WHEN 'HT' THEN 4
+          WHEN 'PN' THEN 5
+          ELSE 9
+        END,
+        ABS(COALESCE(mrm.amount_value, 0)) DESC,
+        mrm.metric_key ASC
+    `
+    )
+    .all(monthKey) as MonthlyRawMetricByEntityRecord[];
 }
 
 export function getRecentUploadHistory(limit = 10): UploadHistoryItem[] {

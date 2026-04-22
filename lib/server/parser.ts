@@ -4,7 +4,7 @@ import path from "node:path";
 import { persistParserOutput } from "../repository";
 import { parseWorkbookFromPath } from "./xlsx-parser";
 
-const PARSER_VERSION = "xlsx-v0.1";
+const PARSER_VERSION = "xlsx-v0.2";
 
 function ensureUploadDirectory() {
   const uploadsDir = path.join(process.cwd(), "storage", "uploads");

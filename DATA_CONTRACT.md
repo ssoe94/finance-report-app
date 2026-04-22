@@ -57,8 +57,19 @@ Preferred parsing order:
 3. Explicit `Total` sheet
 4. Entity sheets
 
-Current parser priority should continue to prefer the total/company-level sheet
-for V1 monthly reporting.
+Current parser must ingest both the total/company-level sheet and supported
+entity/customer sheets.
+
+Supported sheet/entity mapping:
+
+- `损益分析(月）` -> `TOTAL`
+- `损益分析(MNT)` -> `MNT` / LGE monitor
+- `损益分析（洗王）` -> `NT` / LGE washing machine
+- `损益分析（化学）` -> `ES` / LG Energy Solution
+- `损益分析（汇通）` -> `HT` / 汇通
+
+If a supported entity sheet is absent in an older workbook, the parser should
+skip that entity without failing the whole workbook.
 
 ## Month Resolution
 
@@ -126,6 +137,15 @@ Supported entity codes for V1:
 V1 reporting is anchored on `TOTAL`, but the contract keeps entity expansion
 open.
 
+Current business labels:
+
+- `TOTAL`: company total
+- `MNT`: LGE monitor
+- `NT`: LGE washing machine (`损益分析（洗王）`)
+- `ES`: LG Energy Solution (`损益分析（化学）`)
+- `HT`: 汇通
+- `PN`: reserved
+
 ## Metric Definitions
 
 Core output metrics:
@@ -151,6 +171,10 @@ Important definition lock:
   workbook row labeled `利润总额`
 - workbook row `销售利润` is preserved separately as the raw metric
   `sales_profit`
+- `产品销售成本（自产）` is preserved as raw metric
+  `product_sales_cost_own`; the parser also calculates
+  `inventory_tax_adjustment` as the residual between this row and the sum of
+  known production cost components
 - `fixed_cost` is always `core_fixed + semi_fixed`
 - `semi_fixed_cost` stores only the semi-fixed subtotal
 - `core_fixed` is not stored as a standalone top-level fact column in
@@ -158,6 +182,47 @@ Important definition lock:
 - `core_fixed` remains available only through raw metric tags
 
 This rule prevents ambiguity between analysis logic and storage schema.
+
+## Cost Classification Contract
+
+Raw source rows and derived split rows must be classified as follows:
+
+- `原材料费`: variable manufacturing cost
+- `副材料费`: variable manufacturing cost
+- `半成品`: variable manufacturing cost
+- `正式员工`: fixed manufacturing labor
+- `小时工`: fixed manufacturing labor
+- `修理消耗费用`: semi-variable manufacturing cost
+  - first `100,000 RMB` is fixed/semi-fixed
+  - excess above `100,000 RMB` is variable
+- `折旧费`: fixed manufacturing cost
+- `外部加工费`: fixed manufacturing cost
+- `电费`: semi-variable manufacturing cost
+  - through `2025-12`: first `128,000 RMB` is fixed/semi-fixed
+  - from `2026-01`: first `80,000 RMB` is fixed/semi-fixed
+  - excess above the threshold is variable
+- `社会保险费`: fixed manufacturing cost
+- `租赁费`: fixed manufacturing cost
+- manufacturing-area `其他`: fixed manufacturing cost
+- `销售费用`: fixed SG&A cost
+- `工资`: fixed SG&A cost
+- SG&A `福利费`: fixed SG&A cost
+- `办公费`: fixed SG&A cost
+- `业务招待费`: fixed SG&A cost
+- `车费`: fixed SG&A cost
+- `银行利息等`: fixed SG&A cost
+- SG&A `其他`: fixed SG&A cost
+
+Derived parser metrics:
+
+- `repair_supply_fixed`
+- `repair_supply_variable`
+- `electricity_fixed`
+- `electricity_variable`
+- `inventory_tax_adjustment`
+
+The original source rows such as `修理消耗费用` and `电费` must remain preserved
+as raw metrics even when split metrics are generated for analysis.
 
 ## Audited Source Label Findings
 

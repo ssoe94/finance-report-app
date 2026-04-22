@@ -11,11 +11,14 @@ import { shiftMonthKey } from "@/lib/month";
 import {
   getAvailableMonths,
   getMonthlyAlerts,
+  getMonthlyFactsByEntity,
   getMonthlyFact,
+  getMonthlyRawMetricsByEntity,
   getSimilarMonths
 } from "@/lib/repository";
 import { generateExecutiveSummary } from "@/lib/services/executive-summary";
 import { getReportFinancialAnalysis } from "@/lib/services/financial-analysis";
+import type { EntityCode } from "@/lib/types";
 
 type ExecutiveSummaryViewProps = {
   month: string;
@@ -37,6 +40,197 @@ type TimelineItem = MonthListItem & {
   sparkline: SparkPoint[];
   commentary: string;
 };
+
+type EntityFactRecord = ReturnType<typeof getMonthlyFactsByEntity>[number];
+type EntityRawMetricRecord = ReturnType<typeof getMonthlyRawMetricsByEntity>[number];
+
+type FinanceReviewAccount = {
+  key: string;
+  entityCode: EntityCode;
+  entityLabel: string;
+  accountLabel: string;
+  sourceLabel: string;
+  amountValue: number | null;
+  salesRatio: number | null;
+  momDelta: number | null;
+  tone: "critical" | "watch" | "positive" | "neutral";
+  reason: string;
+};
+
+const REVIEW_ACCOUNT_KEYS = new Set([
+  "product_sales_cost_own",
+  "product_sales_cost_outsourced",
+  "material_cost",
+  "raw_material_cost",
+  "sub_material_cost",
+  "semi_finished_cost",
+  "manufacturing_expense",
+  "repair_supply_variable",
+  "electricity_variable",
+  "inventory_tax_adjustment",
+  "sales_expense",
+  "admin_finance_expense",
+  "other_operating_income",
+  "other_operating_expense"
+]);
+
+const CUSTOMER_ENTITY_CODES: EntityCode[] = ["MNT", "NT", "ES", "HT"];
+
+function getEntityLabel(locale: Locale, entityCode: EntityCode) {
+  const labels: Record<EntityCode, { ko: string; zh: string }> = {
+    TOTAL: { ko: "종합", zh: "综合" },
+    MNT: { ko: "LGE 모니터", zh: "LGE 显示器" },
+    NT: { ko: "LGE 세탁기", zh: "LGE 洗衣机" },
+    ES: { ko: "LG에너지솔루션", zh: "LG新能源" },
+    HT: { ko: "汇通", zh: "汇通" },
+    PN: { ko: "PN", zh: "PN" }
+  };
+
+  return pick(locale, labels[entityCode]);
+}
+
+function getAccountLabel(locale: Locale, metricKey: string, fallback: string) {
+  const labels: Record<string, { ko: string; zh: string }> = {
+    product_sales_cost_own: { ko: "자체 생산 제품 원가", zh: "自产产品销售成本" },
+    product_sales_cost_outsourced: { ko: "외주 생산 제품 원가", zh: "外发产品销售成本" },
+    material_cost: { ko: "재료비", zh: "材料费" },
+    raw_material_cost: { ko: "원재료비", zh: "原材料费" },
+    sub_material_cost: { ko: "부자재비", zh: "副材料费" },
+    semi_finished_cost: { ko: "반제품", zh: "半成品" },
+    manufacturing_expense: { ko: "제조경비", zh: "制造费用" },
+    repair_supply_variable: { ko: "수리소모 변동분", zh: "修理消耗变动部分" },
+    electricity_variable: { ko: "전기료 변동분", zh: "电费变动部分" },
+    inventory_tax_adjustment: { ko: "재고/영업세 조정", zh: "库存/营业税调整" },
+    sales_expense: { ko: "판매비", zh: "销售费用" },
+    admin_finance_expense: { ko: "관리/재무비", zh: "管理、财务费用" },
+    other_operating_income: { ko: "기타수익", zh: "其他业务收入/营业外收入" },
+    other_operating_expense: { ko: "기타지출", zh: "其他业务支出/营业外支出" }
+  };
+
+  return labels[metricKey] ? pick(locale, labels[metricKey]) : fallback;
+}
+
+function getAccountReason(locale: Locale, metricKey: string, delta: number | null) {
+  const increased = (delta ?? 0) > 0;
+
+  if (metricKey === "inventory_tax_adjustment") {
+    return pick(locale, {
+      ko: "원가에 포함된 재고 사용분과 영업세 조정을 재무팀과 확인해야 합니다.",
+      zh: "需与财务确认计入成本的库存使用和营业税调整。"
+    });
+  }
+
+  if (metricKey === "repair_supply_variable" || metricKey === "electricity_variable") {
+    return pick(locale, {
+      ko: increased
+        ? "기준 고정 구간을 초과한 변동분이 증가했습니다."
+        : "기준 고정 구간 초과분입니다. 산정 근거 확인이 필요합니다.",
+      zh: increased
+        ? "超过固定区间的变动部分增加。"
+        : "属于超过固定区间的部分，需要确认计算依据。"
+    });
+  }
+
+  if (metricKey.includes("material") || metricKey === "semi_finished_cost") {
+    return pick(locale, {
+      ko: increased
+        ? "재료 계정이 전월보다 증가해 원가율 영향 확인이 필요합니다."
+        : "재료 계정의 매출 대비 부담을 확인해야 합니다.",
+      zh: increased
+        ? "材料类科目较上月增加，需要确认对成本率的影响。"
+        : "需要确认材料类科目占销售额的负担。"
+    });
+  }
+
+  return pick(locale, {
+    ko: increased
+      ? "전월 대비 변동이 커서 증빙과 귀속 월 확인이 필요합니다."
+      : "금액 또는 매출 대비 비중이 커서 상세 검토가 필요합니다.",
+    zh: increased
+      ? "较上月变动较大，需要确认凭证和归属月份。"
+      : "金额或占销售额比重较大，需要进一步复核。"
+  });
+}
+
+function getEntityTone(fact: EntityFactRecord | null): TimelineItem["statusTone"] {
+  if (!fact || fact.operatingMargin === null) {
+    return "neutral";
+  }
+
+  if (fact.operatingMargin <= 0) {
+    return "critical";
+  }
+
+  if (fact.operatingMargin < 0.03) {
+    return "watch";
+  }
+
+  return "positive";
+}
+
+function getShortStatusLabel(locale: Locale, tone: TimelineItem["statusTone"]) {
+  const labels = {
+    critical: { ko: "손실", zh: "亏损" },
+    watch: { ko: "주의", zh: "关注" },
+    positive: { ko: "양호", zh: "良好" },
+    neutral: { ko: "확인", zh: "待确认" }
+  } as const;
+
+  return labels[tone][locale];
+}
+
+function getNoDataLabel(locale: Locale) {
+  return pick(locale, { ko: "자료 없음", zh: "无数据" });
+}
+
+function buildFinanceReviewAccounts(
+  locale: Locale,
+  currentRows: EntityRawMetricRecord[],
+  previousRows: EntityRawMetricRecord[]
+): FinanceReviewAccount[] {
+  const previousMap = new Map(
+    previousRows.map((row) => [`${row.entityCode}:${row.metricKey}`, row])
+  );
+
+  return currentRows
+    .filter((row) => REVIEW_ACCOUNT_KEYS.has(row.metricKey) && row.amountValue !== null)
+    .map((row) => {
+      const previous = previousMap.get(`${row.entityCode}:${row.metricKey}`);
+      const momDelta =
+        row.amountValue !== null && previous?.amountValue !== null && previous?.amountValue !== undefined
+          ? row.amountValue - previous.amountValue
+          : null;
+      const salesRatio =
+        row.salesTotal !== null && row.salesTotal !== 0 && row.amountValue !== null
+          ? row.amountValue / row.salesTotal
+          : row.ratioValue;
+      const tone: FinanceReviewAccount["tone"] =
+        row.metricKey === "other_operating_income"
+          ? "positive"
+          : (momDelta ?? row.amountValue ?? 0) > 0
+            ? "watch"
+            : "neutral";
+
+      return {
+        key: `${row.entityCode}:${row.metricKey}`,
+        entityCode: row.entityCode,
+        entityLabel: getEntityLabel(locale, row.entityCode),
+        accountLabel: getAccountLabel(locale, row.metricKey, row.sourceLabel),
+        sourceLabel: row.sourceLabel,
+        amountValue: row.amountValue,
+        salesRatio,
+        momDelta,
+        tone,
+        reason: getAccountReason(locale, row.metricKey, momDelta)
+      };
+    })
+    .sort((left, right) => {
+      const leftScore = Math.abs(left.momDelta ?? 0) + Math.abs(left.amountValue ?? 0) * 0.25;
+      const rightScore = Math.abs(right.momDelta ?? 0) + Math.abs(right.amountValue ?? 0) * 0.25;
+      return rightScore - leftScore;
+    })
+    .slice(0, 10);
+}
 
 function getSignedPercentText(value: number | null) {
   if (value === null || Number.isNaN(value)) {
@@ -291,6 +485,18 @@ export async function ExecutiveSummaryView({
   const similar = getSimilarMonths(month, 3);
   const months = getAvailableMonths();
   const timelineItems = buildTimelineItems(locale, months);
+  const entityFacts = getMonthlyFactsByEntity(month);
+  const customerFactMap = new Map(entityFacts.map((item) => [item.entityCode, item]));
+  const customerFacts = CUSTOMER_ENTITY_CODES.map((entityCode) => ({
+    entityCode,
+    fact: customerFactMap.get(entityCode) ?? null
+  }));
+  const previousMonthKey = shiftMonthKey(month, -1);
+  const financeReviewAccounts = buildFinanceReviewAccounts(
+    locale,
+    getMonthlyRawMetricsByEntity(month),
+    previousMonthKey ? getMonthlyRawMetricsByEntity(previousMonthKey) : []
+  );
 
   if (!fact || !generatedSummary || !analysis) {
     return null;
@@ -417,6 +623,175 @@ export async function ExecutiveSummaryView({
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="panel decision-panel">
+        <div className="section-header">
+          <div>
+            <h2>{pick(locale, { ko: "고객별 손익 분석", zh: "客户别损益分析" })}</h2>
+            <p className="section-copy">
+              {pick(locale, {
+                ko: "종합 손익 뒤에 숨어 있는 고객별 매출 기여도, 이익률, 원가 부담을 한 번에 확인합니다.",
+                zh: "在综合损益之后，同时查看各客户的销售贡献、利润率和成本压力。"
+              })}
+            </p>
+          </div>
+        </div>
+
+        {customerFacts.length === 0 ? (
+          <div className="empty-state">
+            <div>
+              <h3>
+                {pick(locale, {
+                  ko: "고객별 손익 데이터가 아직 없습니다.",
+                  zh: "暂无客户别损益数据。"
+                })}
+              </h3>
+              <p className="muted">
+                {pick(locale, {
+                  ko: "고객별 시트가 포함된 손익 파일을 다시 업로드하면 이 영역이 자동으로 채워집니다.",
+                  zh: "重新上传包含客户别工作表的损益文件后，此区域会自动生成。"
+                })}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="entity-analysis-grid">
+            {customerFacts.map(({ entityCode, fact: entity }) => {
+              const tone = getEntityTone(entity);
+              const hasData = entity !== null;
+              const salesShare =
+                fact.sales_total !== null &&
+                fact.sales_total !== 0 &&
+                entity?.salesTotal !== null &&
+                entity?.salesTotal !== undefined
+                  ? entity.salesTotal / fact.sales_total
+                  : null;
+              const contributionWidth = clamp((salesShare ?? 0) * 100, 4, 100);
+
+              return (
+                <article
+                  key={entityCode}
+                  className={`entity-card tone-${tone} ${hasData ? "" : "entity-card-empty"}`}
+                >
+                  <div className="entity-card-top">
+                    <div>
+                      <span className="entity-name">{getEntityLabel(locale, entityCode)}</span>
+                      <span className="entity-code">{entityCode}</span>
+                    </div>
+                    <span className={`entity-status entity-status-${tone}`}>
+                      {hasData ? getShortStatusLabel(locale, tone) : getNoDataLabel(locale)}
+                    </span>
+                  </div>
+
+                  <div className="entity-metrics">
+                    <div>
+                      <span>{pick(locale, { ko: "매출", zh: "销售额" })}</span>
+                      <strong>{formatCurrencyCompact(entity?.salesTotal ?? null, locale)}</strong>
+                    </div>
+                    <div>
+                      <span>{pick(locale, { ko: "영업이익률", zh: "利润率" })}</span>
+                      <strong>{formatPercent(entity?.operatingMargin ?? null)}</strong>
+                    </div>
+                    <div>
+                      <span>{pick(locale, { ko: "영업이익", zh: "利润总额" })}</span>
+                      <strong>{formatCurrencyCompact(entity?.operatingProfit ?? null, locale)}</strong>
+                    </div>
+                  </div>
+
+                  <div className="entity-contribution">
+                    <div className="entity-contribution-label">
+                      <span>{pick(locale, { ko: "종합 매출 기여", zh: "综合销售贡献" })}</span>
+                      <strong>{formatPercent(salesShare)}</strong>
+                    </div>
+                    <div className="entity-contribution-track" aria-hidden="true">
+                      <span
+                        className={`entity-contribution-fill entity-contribution-fill-${tone}`}
+                        style={{ width: `${contributionWidth}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <p className="entity-comment">
+                    {hasData
+                      ? pick(locale, {
+                          ko:
+                            tone === "critical"
+                              ? "매출 유지보다 손실 원인 분해가 우선입니다."
+                              : tone === "watch"
+                                ? "이익률 회복 여부를 원가 계정과 함께 확인해야 합니다."
+                                : "수익성이 유지되는 고객군입니다.",
+                          zh:
+                            tone === "critical"
+                              ? "相比维持销售额，应优先拆解亏损原因。"
+                              : tone === "watch"
+                                ? "需结合成本科目确认利润率恢复情况。"
+                                : "该客户群盈利能力保持较好。"
+                        })
+                      : pick(locale, {
+                          ko: "해당 월 손익 시트가 없거나 매출이 없어 분석에서 제외된 상태입니다.",
+                          zh: "该月份无对应损益工作表或无销售额，暂未纳入分析。"
+                        })}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <section className="panel finance-review-panel">
+        <div className="section-header">
+          <div>
+            <h2>{pick(locale, { ko: "재무팀 검토 계정", zh: "财务复核重点科目" })}</h2>
+            <p className="section-copy">
+              {pick(locale, {
+                ko: "전월 변동, 매출 대비 부담, 원가 분류 기준 때문에 재무팀과 함께 확인해야 할 계정입니다.",
+                zh: "以下科目因环比变动、占销售额比重或成本分类规则，需要与财务共同复核。"
+              })}
+            </p>
+          </div>
+        </div>
+
+        {financeReviewAccounts.length === 0 ? (
+          <div className="empty-state">
+            <div>
+              <h3>{pick(locale, { ko: "검토 대상 계정 없음", zh: "暂无需复核科目" })}</h3>
+              <p className="muted">
+                {pick(locale, {
+                  ko: "현재 월에서 우선 검토로 분류된 raw 계정이 없습니다.",
+                  zh: "当前月份暂无被归类为优先复核的原始科目。"
+                })}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="account-review-list">
+            {financeReviewAccounts.map((account) => (
+              <article key={account.key} className={`account-review-row tone-${account.tone}`}>
+                <div className="account-review-main">
+                  <span className="account-entity">{account.entityLabel}</span>
+                  <strong>{account.accountLabel}</strong>
+                  <span className="muted">{account.reason}</span>
+                </div>
+                <div className="account-review-metrics">
+                  <div>
+                    <span>{pick(locale, { ko: "금액", zh: "金额" })}</span>
+                    <strong>{formatCurrencyCompact(account.amountValue, locale)}</strong>
+                  </div>
+                  <div>
+                    <span>{pick(locale, { ko: "매출 대비", zh: "占销售额" })}</span>
+                    <strong>{formatPercent(account.salesRatio)}</strong>
+                  </div>
+                  <div>
+                    <span>{pick(locale, { ko: "전월 차이", zh: "环比差异" })}</span>
+                    <strong>{getSignedCurrencyDeltaText(account.momDelta, locale)}</strong>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="panel">

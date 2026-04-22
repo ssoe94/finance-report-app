@@ -77,6 +77,17 @@ Collect:
 - first data row index
 - candidate month columns
 
+The parser must process all supported V1 sheets, not only the total sheet:
+
+- `损益分析(月）` -> `TOTAL`
+- `损益分析(MNT)` -> `MNT`
+- `损益分析（洗王）` -> `NT`
+- `损益分析（化学）` -> `ES`
+- `损益分析（汇通）` -> `HT`
+
+Missing entity sheets should create no facts for that entity, but should not
+block parsing of other sheets.
+
 ### 3. Resolve month columns
 
 Convert workbook month headers into canonical `month_key` values.
@@ -139,10 +150,25 @@ Derived metric rule lock:
 
 - top-level `operatingProfit` is sourced from workbook label `利润总额`
 - workbook label `销售利润` is preserved as `sales_profit` in raw metrics only
+- `修理消耗费用` is split into `repair_supply_fixed` and
+  `repair_supply_variable`
+- `电费` is split into `electricity_fixed` and `electricity_variable`
+- `产品销售成本（自产）` reconciliation residual is stored as
+  `inventory_tax_adjustment`
 - `fixed_cost = core_fixed + semi_fixed`
 - `semi_fixed_cost = semi_fixed subtotal only`
 - `core_fixed` remains available only in raw metric tags, not as a top-level
   monthly fact column
+
+Cost classification rule lock:
+
+- variable cost includes material rows plus variable portions of repair and
+  electricity
+- `小时工` is treated as fixed manufacturing labor
+- `外部加工费` is treated as fixed manufacturing cost
+- SG&A rows are treated as fixed cost for V1 management analysis
+- original source rows remain in raw metrics even when derived split metrics are
+  added
 
 ### 8. Validate
 

@@ -1043,13 +1043,239 @@ th {
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.18), rgba(255,255,255,0));
 }
 
+.decision-panel,
+.finance-review-panel {
+  position: relative;
+}
+
+.entity-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.entity-card,
+.account-review-row {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.018));
+}
+
+.entity-card {
+  display: grid;
+  gap: 16px;
+  min-height: 230px;
+  padding: 18px;
+}
+
+.entity-card.tone-critical,
+.account-review-row.tone-critical {
+  border-color: rgba(255, 108, 125, 0.22);
+  background: linear-gradient(180deg, rgba(255, 108, 125, 0.08), rgba(255, 255, 255, 0.018));
+}
+
+.entity-card.tone-watch,
+.account-review-row.tone-watch {
+  border-color: rgba(255, 200, 90, 0.22);
+  background: linear-gradient(180deg, rgba(255, 200, 90, 0.07), rgba(255, 255, 255, 0.018));
+}
+
+.entity-card.tone-positive,
+.account-review-row.tone-positive {
+  border-color: rgba(99, 217, 143, 0.2);
+  background: linear-gradient(180deg, rgba(99, 217, 143, 0.07), rgba(255, 255, 255, 0.018));
+}
+
+.entity-card-empty {
+  border-style: dashed;
+  opacity: 0.78;
+}
+
+.entity-card-empty .entity-metrics strong,
+.entity-card-empty .entity-contribution-label strong {
+  color: var(--muted);
+}
+
+.entity-card-top,
+.entity-contribution-label,
+.account-review-row,
+.account-review-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.entity-name {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.entity-code,
+.account-entity {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.entity-status {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.entity-status-critical {
+  color: #ff6c7d;
+  background: rgba(255, 108, 125, 0.11);
+}
+
+.entity-status-watch {
+  color: #ffc85a;
+  background: rgba(255, 200, 90, 0.1);
+}
+
+.entity-status-positive {
+  color: #63d98f;
+  background: rgba(99, 217, 143, 0.1);
+}
+
+.entity-status-neutral {
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.entity-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.entity-metrics div,
+.account-review-metrics div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.entity-metrics span,
+.account-review-metrics span,
+.entity-contribution-label span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.entity-metrics strong,
+.account-review-metrics strong {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.entity-contribution {
+  display: grid;
+  gap: 8px;
+}
+
+.entity-contribution-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.entity-contribution-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.entity-contribution-fill-critical {
+  background: linear-gradient(90deg, #ff6c7d, rgba(255, 108, 125, 0.34));
+}
+
+.entity-contribution-fill-watch {
+  background: linear-gradient(90deg, #ffc85a, rgba(255, 200, 90, 0.34));
+}
+
+.entity-contribution-fill-positive {
+  background: linear-gradient(90deg, #63d98f, rgba(99, 217, 143, 0.34));
+}
+
+.entity-contribution-fill-neutral {
+  background: linear-gradient(90deg, #b5b5b5, rgba(181, 181, 181, 0.34));
+}
+
+.entity-comment {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.account-review-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.account-review-row {
+  padding: 14px 16px;
+}
+
+.account-review-main {
+  display: grid;
+  gap: 5px;
+  min-width: 280px;
+}
+
+.account-review-main strong {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.account-review-metrics {
+  min-width: 410px;
+  justify-content: end;
+}
+
+.account-review-metrics div {
+  min-width: 110px;
+  text-align: right;
+}
+
 @media (max-width: 1120px) {
   .hero-grid,
   .split-grid,
   .kpi-grid,
   .analysis-grid,
-  .analysis-grid-compact {
+  .analysis-grid-compact,
+  .entity-analysis-grid {
     grid-template-columns: 1fr;
+  }
+
+  .account-review-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-review-metrics {
+    width: 100%;
+    min-width: 0;
+    justify-content: space-between;
   }
 }
 

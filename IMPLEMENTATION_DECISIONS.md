@@ -54,3 +54,32 @@
 - Operational consequence:
   - Any workbook reparsed under parser version `powershell-v0.3` supersedes
     older row-based parsing outputs.
+
+## 2026-04-22 - Customer Sheets And Cost Classification
+
+- Decision:
+  The parser must ingest supported customer/entity sheets in addition to the
+  company total sheet.
+
+- Sheet/entity mapping:
+  - `损益分析(月）` -> `TOTAL`
+  - `损益分析(MNT)` -> `MNT`
+  - `损益分析（洗王）` -> `NT`
+  - `损益分析（化学）` -> `ES`
+  - `损益分析（汇通）` -> `HT`
+
+- Cost classification updates:
+  - `小时工` is fixed manufacturing labor.
+  - `外部加工费` is fixed manufacturing cost.
+  - `修理消耗费用` is split into fixed/semi-fixed and variable portions at
+    `100,000 RMB`.
+  - `电费` is split at `128,000 RMB` through `2025-12` and `80,000 RMB` from
+    `2026-01`.
+  - SG&A rows are fixed cost in V1 management analysis.
+
+- Reconciliation rule:
+  - `inventory_tax_adjustment` is calculated as the residual between
+    `产品销售成本（自产）` and the known production cost components.
+
+- Parser version:
+  - TS workbook parser version is now `xlsx-v0.2`.
